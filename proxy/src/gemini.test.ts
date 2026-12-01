@@ -81,6 +81,22 @@ describe("GeminiUpstream", () => {
     expect(r.usage).toEqual({ promptTokens: 1100, outputTokens: 80 });
   });
 
+  it("reports thinking tokens when the API counts them", async () => {
+    const m = mockFetch(
+      () =>
+        new Response(
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: "{}" }] }, finishReason: "STOP" }],
+            usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5, thoughtsTokenCount: 321 },
+          }),
+          { status: 200 },
+        ),
+    );
+    const up = new GeminiUpstream({ apiKey: KEY, fetch: m.fetch, thinkingBudget: 512 });
+    const r = await up.generate({ prompt, temperature: 0.2, samples: 1 });
+    expect(r.usage).toEqual({ promptTokens: 10, outputTokens: 5, thinkingTokens: 321 });
+  });
+
   it("samples = 2 makes two calls and returns both texts", async () => {
     const m = mockFetch((_c, n) => okResponse(`{"n":${n}}`));
     const up = new GeminiUpstream({ apiKey: KEY, fetch: m.fetch });
