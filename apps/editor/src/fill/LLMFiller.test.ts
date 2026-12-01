@@ -7,6 +7,7 @@ import {
   answerCells,
   CANCELLED,
   FillScheduler,
+  HELD_REPLACED,
   fillCallEvent,
   LLMFiller,
   logprobConfidence,
@@ -336,12 +337,12 @@ describe("FillScheduler", () => {
     }
   });
 
-  it("over maxInFlight: only the OLDEST call is aborted, logged superseded with a reason", async () => {
+  it("holding off, over maxInFlight: only the OLDEST call is aborted, logged superseded with a reason", async () => {
     vi.useFakeTimers();
     try {
       const { fetch, calls } = fakeFetch(response(), { delayMs: 500 });
       let limit = 2;
-      const sched = new FillScheduler(filler(fetch), { maxInFlight: () => limit });
+      const sched = new FillScheduler(filler(fetch), { maxInFlight: () => limit, holdWhenFull: false });
       const p1 = sched.schedule(request);
       await vi.advanceTimersByTimeAsync(50);
       const p2 = sched.schedule(request);
@@ -378,11 +379,113 @@ describe("FillScheduler", () => {
     }
   });
 
-  it("defaults to config.maxInFlight (6)", async () => {
+  it("holding (the default), at maxInFlight: an auto request waits for a call to finish and nothing is aborted", async () => {
     vi.useFakeTimers();
     try {
       const { fetch, calls } = fakeFetch(response(), { delayMs: 500 });
-      const sched = new FillScheduler(filler(fetch));
+      const sched = new FillScheduler(filler(fetch), { maxInFlight: 2 });
+      expect(DEFAULT_CONFIG.holdWhenFull).toBe(true);
+      const p1 = sched.schedule(request);
+      await vi.advanceTimersByTimeAsync(100);
+      const p2 = sched.schedule(request);
+      await vi.advanceTimersByTimeAsync(100);
+      const p3 = sched.schedule(request);
+      expect(sched.inFlightCount).toBe(2);
+      expect(sched.holding).toBe(true);
+      expect(calls).toHaveLength(2); // the 3rd is not sent yet
+      // The 1st finishes at 500 ms: the held request goes out then.
+      await vi.advanceTimersByTimeAsync(300);
+      expect(sched.holding).toBe(false);
+      expect(calls).toHaveLength(3);
+      expect(calls.map((c) => (c.init.signal as AbortSignal).aborted)).toEqual([false, false, false]);
+      await vi.advanceTimersByTimeAsync(500);
+      const rs = await Promise.all([p1, p2, p3]);
+      expect(rs.map((r) => r.superseded)).toEqual([false, false, false]);
+      expect(rs.every((r) => r.suggestion)).toBe(true);
+      expect(sched.stats).toMatchObject({ scheduled: 3, superseded: 0, completed: 3, held: 1, maxConcurrent: 2 });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("holding: a newer request takes the held slot; the replaced one is never sent and logged as skipped", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetch, calls } = fakeFetch(response(), { delayMs: 500 });
+      const results: FillResult[] = [];
+      const sched = new FillScheduler(filler(fetch), { maxInFlight: 1, onResult: (r) => results.push(r) });
+      const p1 = sched.schedule(request);
+      const p2 = sched.schedule({ ...request, mode: "tidy" });
+      await vi.advanceTimersByTimeAsync(100);
+      const p3 = sched.schedule(request);
+      const r2 = await p2;
+      expect(r2).toMatchObject({ superseded: true, supersededReason: HELD_REPLACED, suggestion: null });
+      expect(r2.requestHash).toMatch(/^[0-9a-f]{64}$/);
+      expect(r2.latencyMs).toBe(100); // how long it waited
+      const ev = fillCallEvent(r2, { mode: "tidy" }, 0);
+      expect(ev).toMatchObject({ superseded: true, error: "superseded", reason: "skipped: newer held", act: null });
+      expect(calls).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(1000);
+      const [r1, r3] = await Promise.all([p1, p3]);
+      expect(r1.superseded).toBe(false);
+      expect(r3.superseded).toBe(false);
+      expect(calls).toHaveLength(2); // the 1st and the 3rd: the 2nd never went out
+      expect(sched.stats).toMatchObject({ scheduled: 3, superseded: 1, completed: 2, held: 2 });
+      expect(results.map((r) => r.supersededReason ?? "ok")).toEqual([HELD_REPLACED, "ok", "ok"]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("holding: a Ctrl+Space request or a patrol fix never waits (the oldest call is aborted); a held auto request stays held", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetch, calls } = fakeFetch(response(), { delayMs: 500 });
+      const sched = new FillScheduler(filler(fetch), { maxInFlight: 1 });
+      const p1 = sched.schedule(request);
+      const p2 = sched.schedule(request); // held
+      const p3 = sched.schedule({ ...request, mode: "requested" });
+      expect(calls).toHaveLength(2);
+      expect((calls[0].init.signal as AbortSignal).aborted).toBe(true);
+      expect((await p1).supersededReason).toBe(OVER_MAX_IN_FLIGHT);
+      expect(sched.holding).toBe(true);
+      const p4 = sched.schedule({ ...request, mode: "patrol" });
+      expect((calls[1].init.signal as AbortSignal).aborted).toBe(true);
+      expect((await p3).supersededReason).toBe(OVER_MAX_IN_FLIGHT);
+      await vi.advanceTimersByTimeAsync(1100);
+      const [r2, r4] = await Promise.all([p2, p4]);
+      expect(r4.superseded).toBe(false);
+      expect(r2.superseded).toBe(false); // sent once the patrol call finished
+      expect(calls).toHaveLength(4);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("holding: cancel() drops the held request without sending it", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetch, calls } = fakeFetch(response(), { delayMs: 500 });
+      const sched = new FillScheduler(filler(fetch), { maxInFlight: 1 });
+      const p1 = sched.schedule(request);
+      const p2 = sched.schedule(request);
+      sched.cancel();
+      const [r1, r2] = await Promise.all([p1, p2]);
+      expect(r1.supersededReason).toBe(CANCELLED);
+      expect(r2.supersededReason).toBe(CANCELLED);
+      expect(sched.holding).toBe(false);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(calls).toHaveLength(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("defaults to config.maxInFlight (6); with holding off the 7th aborts the oldest", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetch, calls } = fakeFetch(response(), { delayMs: 500 });
+      const sched = new FillScheduler(filler(fetch), { holdWhenFull: false });
       const ps = [0, 1, 2, 3, 4, 5, 6].map(() => sched.schedule(request));
       expect(DEFAULT_CONFIG.maxInFlight).toBe(6);
       expect(sched.inFlightCount).toBe(DEFAULT_CONFIG.maxInFlight);
@@ -420,7 +523,7 @@ describe("FillScheduler", () => {
         return slow.fill();
       },
     };
-    const sched = new FillScheduler(mixed, { maxInFlight: 1 });
+    const sched = new FillScheduler(mixed, { maxInFlight: 1, holdWhenFull: false });
     const p1 = sched.schedule(request);
     const p2 = sched.schedule(request);
     const r1 = await p1;
@@ -432,7 +535,7 @@ describe("FillScheduler", () => {
   });
 
   it("adapts plain fillers and their abort errors; cancel() aborts every call in flight", async () => {
-    const sched = new FillScheduler(new StubFiller({ delayMs: 50 }), { maxInFlight: 1 });
+    const sched = new FillScheduler(new StubFiller({ delayMs: 50 }), { maxInFlight: 1, holdWhenFull: false });
     const p1 = sched.schedule(request);
     const p2 = sched.schedule(request);
     const r1 = await p1;
@@ -443,7 +546,7 @@ describe("FillScheduler", () => {
     expect(r2.requestHash).toBe(await requestHash(request));
     sched.cancel(); // nothing in flight: no-op
 
-    const wide = new FillScheduler(new StubFiller({ delayMs: 50 }), { maxInFlight: 3 });
+    const wide = new FillScheduler(new StubFiller({ delayMs: 50 }), { maxInFlight: 3, holdWhenFull: false });
     const p3 = wide.schedule(request);
     const p4 = wide.schedule(request);
     expect(wide.inFlightCount).toBe(2);
