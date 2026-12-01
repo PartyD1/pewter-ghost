@@ -62,9 +62,10 @@ describe("runSuite with a fake upstream", () => {
     const cases = await quickCases(["gap-run-3"]);
     const c = cfg({ sendBack: "always" });
     // First answer: in level coordinates (nothing usable is left -> shape fail is pre-validator);
-    // use an answer that lands on occupied terrain instead so the validator fails it.
+    // use an answer that lands on occupied terrain instead so the validator fails it. A different
+    // tile from the one there: re-sending the same tile is dropped before verification, not failed.
     const up = fakeModel(cases, c, (req, call) =>
-      call === 0 ? { ...nextToFrontier(req), adds: [{ x: req.frontier.x, y: req.frontier.y, tile: "grass" }] } : nextToFrontier(req),
+      call === 0 ? { ...nextToFrontier(req), adds: [{ x: req.frontier.x, y: req.frontier.y, tile: "question" }] } : nextToFrontier(req),
     );
     const run = await runSuite(cases, c, { caller: new UpstreamCaller(up), agent });
     const r = run.cases[0];
@@ -75,8 +76,26 @@ describe("runSuite with a fake upstream", () => {
     expect(up.calls[1].prompt.user).toContain(r.firstReason!.slice(0, 20));
     expect(run.summary.sendBacks).toBe(1);
 
-    const never = await runSuite(cases, cfg({ sendBack: "never" }), { caller: new UpstreamCaller(fakeModel(cases, c, (req) => ({ ...nextToFrontier(req), adds: [{ x: req.frontier.x, y: req.frontier.y, tile: "grass" }] }))), agent });
+    const never = await runSuite(cases, cfg({ sendBack: "never" }), { caller: new UpstreamCaller(fakeModel(cases, c, (req) => ({ ...nextToFrontier(req), adds: [{ x: req.frontier.x, y: req.frontier.y, tile: "question" }] }))), agent });
     expect(never.cases[0].sendBack).toBe(false);
+  });
+
+  it("drops re-sent tiles before verifying, as the app does", async () => {
+    const cases = await quickCases(["gap-run-3"]);
+    const c = cfg({ sendBack: "never" });
+    const resent = (req: FillRequest) => ({ ...nextToFrontier(req), adds: [{ x: req.frontier.x, y: req.frontier.y, tile: "grass" }] });
+    // Only the re-sent tile: nothing new.
+    const only = await runSuite(cases, c, { caller: new UpstreamCaller(fakeModel(cases, c, resent)), agent });
+    expect(only.cases[0]).toMatchObject({ firstTryOk: false, firstStage: "shape" });
+    expect(only.cases[0].firstReason).toMatch(/^nothing new/);
+    // The re-sent tile plus a good continuation: scored on the continuation.
+    const plus = await runSuite(cases, c, {
+      caller: new UpstreamCaller(fakeModel(cases, c, (req) => ({ ...nextToFrontier(req), adds: [...resent(req).adds, ...nextToFrontier(req).adds] }))),
+      agent,
+    });
+    const good = await runSuite(cases, c, { caller: new UpstreamCaller(fakeModel(cases, c, (req) => nextToFrontier(req))), agent });
+    expect(plus.cases[0].firstTryOk).toBe(good.cases[0].firstTryOk);
+    expect(plus.cases[0].firstStage).toBe(good.cases[0].firstStage);
   });
 
   it("counts level-coordinate answers and schema misses", async () => {

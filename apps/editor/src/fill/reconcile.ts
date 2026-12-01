@@ -285,7 +285,7 @@ export function freshness(s: Suggestion, c: AnswerContext): StaleReason | null {
 
 /** All steps for an answer that just arrived: drop, trim, or keep as is. */
 export function reconcileAnswer(s: Suggestion, then: CellReader, now: CellReader, c: AnswerContext): CellsReconcile {
-  if (c.now - c.requestedAt > c.maxAgeMs) return { suggestion: null, trimmed: 0, conflicts: [], reason: STALE.tooOld };
+  if (c.now - c.requestedAt > c.maxAgeMs) return { suggestion: null, trimmed: 0, repeated: 0, conflicts: [], reason: STALE.tooOld };
   const cells = reconcileCells(s, then, now);
   if (!cells.suggestion) return cells;
   const stale = freshness(cells.suggestion, c);
