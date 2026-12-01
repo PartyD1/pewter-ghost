@@ -413,6 +413,8 @@ export function fillCallEvent(r: FillResult, request: Pick<FillRequest, "mode">,
 export const OVER_MAX_IN_FLIGHT = "aborted: over maxInFlight";
 /** supersededReason of a call aborted by FillScheduler.cancel() (Play, load, filler switch). */
 export const CANCELLED = "cancelled";
+/** supersededReason of a held request replaced by a newer one before a slot freed (never sent). */
+export const HELD_REPLACED = "skipped: newer held";
 
 export interface FillSchedulerOptions {
   /** Every settled call (superseded ones included), for logging. */
@@ -420,11 +422,16 @@ export interface FillSchedulerOptions {
   clock?: () => number;
   /** Calls allowed in flight at once (default: live config.maxInFlight, read at every schedule). */
   maxInFlight?: number | (() => number);
+  /**
+   * At the limit, hold an auto / tidy request until a call finishes instead of
+   * aborting the oldest call (default: live config.holdWhenFull).
+   */
+  holdWhenFull?: boolean | (() => boolean);
 }
 
 export interface FillSchedulerStats {
   scheduled: number;
-  /** Calls aborted (over maxInFlight, or cancelled). */
+  /** Calls aborted (over maxInFlight, or cancelled) or held requests never sent. */
   superseded: number;
   completed: number;
   timedOut: number;
@@ -433,6 +440,8 @@ export interface FillSchedulerStats {
   suggestions: number;
   /** Most calls in flight at once so far. */
   maxConcurrent: number;
+  /** Requests that waited for a free slot (sent later, or replaced while waiting). */
+  held: number;
 }
 
 interface InFlight {
@@ -441,18 +450,34 @@ interface InFlight {
   reason?: string;
 }
 
+interface Held {
+  request: FillRequest;
+  resolve: (r: FillResult) => void;
+  since: number;
+}
+
 /**
  * Wraps a filler for speculative calls. schedule(request) starts a call and
  * resolves with its result; calls already in flight keep running, so an
  * older request's answer can still arrive (the caller reconciles it with the
- * level). When a new call would make more than `maxInFlight` run at once,
- * the OLDEST is aborted: its result has superseded = true, supersededReason
- * OVER_MAX_IN_FLIGHT and no suggestion (even if the filler ignored the
- * signal). Never rejects.
+ * level). Never rejects.
+ *
+ * At `maxInFlight` calls:
+ *  - holdWhenFull (the default) and an auto or tidy request: the request
+ *    waits in a single slot and is sent as soon as a call finishes. A newer
+ *    request takes that slot; the one it replaces is never sent and settles
+ *    superseded with HELD_REPLACED. Session logs showed older calls often
+ *    give the ghost the person accepts, so they are left to finish.
+ *  - otherwise (a Ctrl+Space request, a patrol fix, or holding switched off):
+ *    the OLDEST call is aborted: its result has superseded = true,
+ *    supersededReason OVER_MAX_IN_FLIGHT and no suggestion (even if the
+ *    filler ignored the signal), and the new call starts at once.
  */
 export class FillScheduler {
   /** Calls in flight, oldest first. */
   private readonly running: InFlight[] = [];
+  /** The newest auto / tidy request waiting for a slot. */
+  private held: Held | null = null;
   private readonly filler: Filler;
   private readonly opts: FillSchedulerOptions;
   private readonly clock: () => number;
@@ -464,6 +489,7 @@ export class FillScheduler {
     errors: 0,
     suggestions: 0,
     maxConcurrent: 0,
+    held: 0,
   };
 
   constructor(filler: Filler, opts: FillSchedulerOptions = {}) {
@@ -476,9 +502,14 @@ export class FillScheduler {
     return this.running.length > 0;
   }
 
-  /** Number of calls in flight now. */
+  /** Number of calls in flight now (a held request is not sent, so not counted). */
   get inFlightCount(): number {
     return this.running.length;
+  }
+
+  /** True while a request waits for a free slot. */
+  get holding(): boolean {
+    return this.held !== null;
   }
 
   private get limit(): number {
@@ -487,20 +518,17 @@ export class FillScheduler {
     return Number.isFinite(n) ? Math.max(1, Math.floor(n)) : 1;
   }
 
+  private get holdWhenFull(): boolean {
+    const h = this.opts.holdWhenFull;
+    return typeof h === "function" ? h() : h ?? liveConfig.holdWhenFull;
+  }
+
   async schedule(request: FillRequest): Promise<FillResult> {
-    const entry: InFlight = { ctrl: new AbortController(), superseded: false };
-    this.running.push(entry);
-    const limit = this.limit;
-    while (this.running.length > limit) this.abort(this.running[0], OVER_MAX_IN_FLIGHT);
     this.stats.scheduled++;
-    this.stats.maxConcurrent = Math.max(this.stats.maxConcurrent, this.running.length);
-    const r = await this.run(request, entry.ctrl.signal);
-    const i = this.running.indexOf(entry);
-    if (i >= 0) this.running.splice(i, 1);
-    if (entry.superseded) {
-      r.superseded = true;
-      r.supersededReason = entry.reason;
-      r.suggestion = null;
+    const canHold = request.mode === "auto" || request.mode === "tidy";
+    const r =
+      canHold && this.holdWhenFull && this.running.length >= this.limit ? await this.hold(request) : await this.launch(request);
+    if (r.superseded) {
       this.stats.superseded++;
     } else {
       this.stats.completed++;
@@ -516,9 +544,69 @@ export class FillScheduler {
     return r;
   }
 
-  /** Abort every call in flight (counted as superseded, reason CANCELLED). */
+  /** Abort every call in flight and drop a held request (counted as superseded, reason CANCELLED). */
   cancel(): void {
+    this.dropHeld(CANCELLED);
     for (const e of [...this.running]) this.abort(e, CANCELLED);
+  }
+
+  /** Start a call now; over the limit, abort the oldest. */
+  private async launch(request: FillRequest): Promise<FillResult> {
+    const entry: InFlight = { ctrl: new AbortController(), superseded: false };
+    this.running.push(entry);
+    const limit = this.limit;
+    while (this.running.length > limit) this.abort(this.running[0], OVER_MAX_IN_FLIGHT);
+    this.stats.maxConcurrent = Math.max(this.stats.maxConcurrent, this.running.length);
+    const r = await this.run(request, entry.ctrl.signal);
+    const i = this.running.indexOf(entry);
+    if (i >= 0) this.running.splice(i, 1);
+    if (entry.superseded) {
+      r.superseded = true;
+      r.supersededReason = entry.reason;
+      r.suggestion = null;
+    }
+    this.sendHeld();
+    return r;
+  }
+
+  /** Wait in the single held slot; a request already there is replaced and never sent. */
+  private hold(request: FillRequest): Promise<FillResult> {
+    this.dropHeld(HELD_REPLACED);
+    this.stats.held++;
+    return new Promise<FillResult>((resolve) => {
+      this.held = { request, resolve, since: this.clock() };
+    });
+  }
+
+  /** A slot is free: send the held request (its promise settles with that call's result). */
+  private sendHeld(): void {
+    const h = this.held;
+    if (!h || this.running.length >= this.limit) return;
+    this.held = null;
+    void this.launch(h.request).then(h.resolve);
+  }
+
+  private dropHeld(reason: string): void {
+    const h = this.held;
+    if (!h) return;
+    this.held = null;
+    const r: FillResult = {
+      suggestion: null,
+      answer: null,
+      requestHash: "",
+      latencyMs: Math.max(0, Math.round(this.clock() - h.since)),
+      samples: 1,
+      confidenceSource: "stated",
+      dropped: [],
+      aborted: false,
+      timedOut: false,
+      superseded: true,
+      supersededReason: reason,
+      error: "not sent",
+    };
+    void requestHash(h.request)
+      .catch(() => "")
+      .then((hash) => h.resolve({ ...r, requestHash: hash }));
   }
 
   private abort(e: InFlight, reason: string): void {
