@@ -132,6 +132,13 @@ export interface GhostConfig {
    */
   maxInFlight: number;
   /**
+   * At maxInFlight, an automatic (auto / tidy) request waits for the next call
+   * to finish instead of aborting the oldest call; a newer one takes its place
+   * while it waits. Ctrl+Space requests and patrol fixes never wait.
+   * false = the old behaviour (abort the oldest).
+   */
+  holdWhenFull: boolean;
+  /**
    * An answer whose request was built more than this many ms ago is dropped
    * as "stale: too old" (checked when it arrives and again before it is offered).
    */
@@ -221,6 +228,7 @@ export const DEFAULT_CONFIG: GhostConfig = {
   fillDebounceMs: 40,
   fillLeadingEdge: true,
   maxInFlight: 6,
+  holdWhenFull: true,
   maxAnswerAgeMs: 20000,
   tidyIdleMs: 1200,
   tidyCols: 32,
