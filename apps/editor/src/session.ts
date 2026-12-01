@@ -22,7 +22,7 @@
  * `superseded: true` + error "superseded" when the call was aborted or its
  * answer dropped before showing, `reason` saying why: "stale: cells drawn",
  * "stale: all cells drawn", "stale: nothing new", "stale: newer shown", "stale: newer declined",
- * "stale: area left", "stale: too old", "aborted: over maxInFlight",
+ * "stale: area left", "stale: too old", "aborted: over maxInFlight", "skipped: newer held",
  * "cancelled"; a trip cancelled by Play / load / cancel() still writes its
  * "cancelled" fill.call, a trip settling after dispose() writes nothing),
  * ghost.show / ghost.end (ghost/session.ts), patrol, play.*, undo / redo, save
@@ -708,7 +708,11 @@ export class FillLoop {
   private schedulerFor(f: Filler): FillScheduler {
     let s = this.schedulers.get(f);
     if (!s) {
-      s = new FillScheduler(f, { clock: this.clock, maxInFlight: () => this.cfg().maxInFlight });
+      s = new FillScheduler(f, {
+        clock: this.clock,
+        maxInFlight: () => this.cfg().maxInFlight,
+        holdWhenFull: () => this.cfg().holdWhenFull,
+      });
       this.schedulers.set(f, s);
     }
     return s;

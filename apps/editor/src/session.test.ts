@@ -895,8 +895,9 @@ describe("FillLoop speculation: calls are not cancelled, answers are reconciled"
     expect(fillCalls().at(-1)).toMatchObject({ superseded: false, verdictStage: "ok", tiles: 3 });
   });
 
-  it("over maxInFlight: a new placement aborts only the OLDEST call, logged superseded", async () => {
+  it("holding off, over maxInFlight: a new placement aborts only the OLDEST call, logged superseded", async () => {
     cfg.maxInFlight = 2;
+    cfg.holdWhenFull = false;
     await place(12, 14);
     await place(13, 13);
     expect(filler.calls.map((c) => c.aborted)).toEqual([false, false]);
@@ -912,6 +913,27 @@ describe("FillLoop speculation: calls are not cancelled, answers are reconciled"
     await settled(3);
     expect(outcomeOf(3)?.offer?.status).toBe("shown");
     expect(filler.calls[1].aborted).toBe(false);
+  });
+
+  it("at maxInFlight, new placements wait for a slot (newest wins) instead of aborting the calls in flight", async () => {
+    cfg.maxInFlight = 2;
+    await place(12, 14);
+    await place(13, 13);
+    await place(14, 12); // held
+    await place(15, 11); // replaces the held one
+    expect(filler.calls).toHaveLength(2);
+    expect(filler.calls.map((c) => c.aborted)).toEqual([false, false]);
+    await settled(3);
+    expect(outcomeOf(3)).toMatchObject({ superseded: true, dropReason: "skipped: newer held" });
+    const skipped = fillCalls().find((c) => c.reason === "skipped: newer held")!;
+    expect(skipped).toMatchObject({ superseded: true, error: "superseded", mode: "auto" });
+    expect(validateEvent(skipped, { strict: true }).ok).toBe(true);
+    // The 1st answer arrives (it still fits) and is shown; its slot goes to the newest placement's request.
+    filler.calls[0].answer(stairsAnswer([[16, 10]]));
+    await settled(1);
+    expect(outcomeOf(1)?.offer?.status).toBe("shown");
+    await waitFor(() => filler.calls.length === 3);
+    expect(filler.calls[2].request.recent.at(-1)).toMatchObject({ x: 15 - filler.calls[2].request.origin.x });
   });
 
   it("an answer whose request is older than maxAnswerAgeMs is dropped", async () => {
