@@ -154,6 +154,8 @@ export interface CellMetrics {
   distinctTagsPerSession: number;
   varietyViolations: number;
   stages: Record<string, number>;
+  /** What happened to every call (counts over all repeats). */
+  outcomes: Record<OutcomeKey, number>;
   failures: { key: string; n: number; share: number; example: string }[];
   byFamily: Record<string, Interval & { n: number }>;
   /** Same delivered verdict in every repeat (only with repeats >= 2). */
@@ -165,6 +167,18 @@ export interface CellMetrics {
 }
 
 const BOOT = { iters: 2000, seed: 20261201 };
+
+export const OUTCOMES = ["delivered", "slow", "verify", "declined", "schema", "error"] as const;
+export type OutcomeKey = (typeof OUTCOMES)[number];
+
+/** Where one call ended: shown, verified but too slow, failed verification, declined, unparseable, or failed. */
+export function outcomeOf(r: CaseResult, budgetMs: number): OutcomeKey {
+  if (r.error) return "error";
+  if (r.act === null) return "schema";
+  if (r.act === false) return "declined";
+  if (r.firstTryOk === true) return r.latencyMs <= budgetMs ? "delivered" : "slow";
+  return "verify";
+}
 
 /** A rate over cases: Wilson for one repeat, a case-clustered bootstrap for more. */
 function rate(perCase: readonly (readonly (boolean | undefined)[])[]): Interval {
@@ -206,6 +220,8 @@ export function cellMetrics(cell: OfflineCell, budgetMs: number): CellMetrics {
     e.n++;
     fails.set(k, e);
   }
+  const outcomes = Object.fromEntries(OUTCOMES.map((k) => [k, 0])) as Record<OutcomeKey, number>;
+  for (const r of all) outcomes[outcomeOf(r, budgetMs)]++;
   const stages: Record<string, number> = {};
   for (const r of acting) if (r.firstStage) stages[r.firstStage] = (stages[r.firstStage] ?? 0) + 1;
 
@@ -257,6 +273,7 @@ export function cellMetrics(cell: OfflineCell, budgetMs: number): CellMetrics {
     distinctTagsPerSession: mean(cell.runs.map((r) => r.summary.variety.distinctPerSession)),
     varietyViolations: mean(cell.runs.map((r) => r.summary.variety.violations)),
     stages,
+    outcomes,
     failures: [...fails]
       .map(([key, v]) => ({ key, n: v.n, share: v.n / Math.max(1, all.length), example: v.example }))
       .sort((a, b) => b.n - a.n),

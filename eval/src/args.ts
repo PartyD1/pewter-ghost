@@ -33,6 +33,9 @@ export const BOOLEAN_FLAGS = new Set([
   "recordings-too",
   "help",
   "cache-errors",
+  "e2e",
+  "perf",
+  "offline",
 ]);
 
 const isFlag = (s: string) => s.startsWith("--") && s.length > 2;

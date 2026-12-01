@@ -443,6 +443,8 @@ export interface E2EMetrics {
   callsPerMinute: number;
   supersededShare: number;
   staleShare: number;
+  /** Requests held while calls were full and replaced by a newer one before sending. */
+  heldNotSent: number;
   errorShare: number;
   callP50Ms: number;
   callP90Ms: number;
@@ -462,7 +464,10 @@ export function e2eMetrics(t: Target, sessions: readonly SessionResult[]): E2EMe
   const ended = ghosts.filter((g) => g.outcome);
   const outcomes: Record<string, number> = {};
   for (const g of ended) outcomes[g.outcome!] = (outcomes[g.outcome!] ?? 0) + 1;
-  const calls = ok.flatMap((s) => s.calls);
+  const logged = ok.flatMap((s) => s.calls);
+  // A held request replaced by a newer one is logged as superseded with "not sent": it never reached the model.
+  const notSent = (c: SessionResult["calls"][number]) => c.superseded && c.error === "not sent";
+  const calls = logged.filter((c) => !notSent(c));
   const answered = calls.filter((c) => !c.superseded && !c.error);
   const lat = calls.filter((c) => !c.error && c.latencyMs > 0).map((c) => c.latencyMs);
   const firsts = ok.map((s) => s.firstGhostMs).filter((v): v is number => v !== null);
@@ -487,7 +492,8 @@ export function e2eMetrics(t: Target, sessions: readonly SessionResult[]): E2EMe
     callsPerMinute: minutes ? calls.length / minutes : 0,
     supersededShare: calls.length ? calls.filter((c) => c.superseded).length / calls.length : NaN,
     staleShare: calls.length ? calls.filter((c) => c.reason?.startsWith("stale")).length / calls.length : NaN,
-    errorShare: calls.length ? calls.filter((c) => c.error).length / calls.length : NaN,
+    errorShare: calls.length ? calls.filter((c) => c.error && !c.superseded).length / calls.length : NaN,
+    heldNotSent: logged.length - calls.length,
     callP50Ms: quantile(lat, 0.5),
     callP90Ms: quantile(lat, 0.9),
     callsPerShownGhost: ghosts.length ? answered.length / ghosts.length : NaN,
