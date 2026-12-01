@@ -1,5 +1,5 @@
 {
-  "note": "Patrol: the person drew a ledge at level (16..22,8), 7 tiles above the ground, too high to reach. The model's Fix removes the first three ledge tiles (16..18,8) and puts them two rows lower at (16..18,10) as a step. Window origin level (2,8).",
+  "note": "Patrol: the person drew a ledge at level (16..22,8), 7 tiles above the ground, too high to reach. The model's Fix removes the first three ledge tiles (16..18,8) and puts them three rows lower at (16..18,11) as a step: 4 empty tiles and 4 rows up from the start platform with a run-up, then 3 rows up onto the rest of the ledge. Window origin level (2,8). (Was two rows lower, a 5-row climb, before the 2026-10-27 feel retune capped the climb at 4.)",
   "recordedOrigin": {
     "x": 2,
     "y": 8
@@ -11,17 +11,17 @@
       "adds": [
         {
           "x": 14,
-          "y": 2,
+          "y": 3,
           "tile": "grass"
         },
         {
           "x": 15,
-          "y": 2,
+          "y": 3,
           "tile": "grass"
         },
         {
           "x": 16,
-          "y": 2,
+          "y": 3,
           "tile": "grass"
         }
       ],
