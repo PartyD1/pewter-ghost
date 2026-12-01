@@ -366,9 +366,29 @@ export function cloneBody(b: Body): Body {
   return { ...b, ms: { ...b.ms } };
 }
 
-/** The cell holding the body's centre (the standing cell when grounded). */
+/**
+ * The cell holding the body's centre. When grounded this is the standing row,
+ * but at a ledge's edge the centre can overhang an empty column: see
+ * standingCell.
+ */
 export function bodyCell(b: { x: number; y: number }): Point {
   return { x: Math.floor((b.x + BW / 2) / T), y: Math.floor((b.y + BH / 2) / T) };
+}
+
+/**
+ * The standing cell of a grounded body: its centre cell when that can be
+ * stood in, else the nearest column under its feet that can (the knight may
+ * stand on a ledge's last tile with its centre past the edge, over a pit).
+ */
+export function standingCell(L: Level, b: { x: number; y: number }): Point {
+  const c = bodyCell(b);
+  if (L.standable(c.x, c.y)) return c;
+  const c0 = Math.floor(b.x / T);
+  const c1 = Math.floor((b.x + BW - 1e-6) / T);
+  let best: Point | null = null;
+  for (let x = c0; x <= c1; x++)
+    if (L.standable(x, c.y) && (!best || Math.abs(x - c.x) < Math.abs(best.x - c.x))) best = { x, y: c.y };
+  return best ?? c;
 }
 
 /** Replay an input list; per-frame [x, y, vx, vy, down] (engine validation, overlays). */
@@ -877,7 +897,7 @@ export class AgentSearch {
         const hv = this.h(b.x);
         if (hv < this.bestH) {
           this.bestH = hv;
-          this.bestCell = bodyCell(b);
+          this.bestCell = standingCell(this.L, b);
         }
       }
       if (++this.expandedTotal > this.maxNodes) return this.finish(false, true, false);

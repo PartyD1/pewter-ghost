@@ -116,6 +116,17 @@ describe("agent on the audit's validation fixtures", () => {
     expect(r.blockedAt).toEqual({ x: 7, y: 7 });
   });
 
+  it("reports the last tile it stood on at a pit, not the empty cell its centre overhangs", () => {
+    // The knight can stand on the platform's last tile with its centre past
+    // the edge; the blocking point is still that tile's standing cell.
+    const g = gapLevel(6, 12);
+    const r = search(g, { x: 0, y: 7 }, { x0: g.w - 1 }, PROVE);
+    expect(r.found).toBe(false);
+    expect(r.exhausted).toBe(true);
+    expect(r.blockedAt).toEqual({ x: 6, y: 7 });
+    expect(new Level(g).standable(r.blockedAt!.x, r.blockedAt!.y)).toBe(true);
+  });
+
   it("is deterministic", () => {
     const g = staircaseLevel();
     const a = search(g, { x: 0, y: 7 }, { x0: g.w - 1 });
