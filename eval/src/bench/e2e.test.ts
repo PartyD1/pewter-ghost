@@ -28,7 +28,7 @@ describe("e2e helpers", () => {
     expect(s.cells.every((c, i) => (i % s.w >= 12 ? c === 0 : c === target.cells[i]))).toBe(true);
     expect(s.entities.every((e) => e.x < 12)).toBe(true);
     expect(workIn(s, target, 12, 32)).toBeGreaterThan(0);
-    expect(workIn(target, target, 12, 20)).toBe(target.entities.filter((e) => e.x >= 12 && e.x < 20).length);
+    expect(workIn(target, target, 12, 60)).toBe(0);
   });
 
   it("agreement: structural vs exact", () => {

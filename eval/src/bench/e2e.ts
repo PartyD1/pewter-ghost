@@ -179,7 +179,7 @@ export function agreement(cells: readonly GhostCell[], target: LevelSnapshot): {
 export function workIn(start: LevelSnapshot, target: LevelSnapshot, x0: number, x1: number): number {
   let n = 0;
   for (let y = 0; y < target.h; y++) for (let x = x0; x < x1; x++) if (tileAt(start, x, y) !== tileAt(target, x, y)) n++;
-  n += target.entities.filter((e) => e.x >= x0 && e.x < x1).length;
+  n += target.entities.filter((e) => e.x >= x0 && e.x < x1 && !start.entities.some((h) => h.kind === e.kind && h.x === e.x && h.y === e.y)).length;
   return n;
 }
 
