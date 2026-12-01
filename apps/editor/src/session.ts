@@ -21,7 +21,7 @@
  * fill.call (one per model call, with the verdict stage and send-back;
  * `superseded: true` + error "superseded" when the call was aborted or its
  * answer dropped before showing, `reason` saying why: "stale: cells drawn",
- * "stale: all cells drawn", "stale: newer shown", "stale: newer declined",
+ * "stale: all cells drawn", "stale: nothing new", "stale: newer shown", "stale: newer declined",
  * "stale: area left", "stale: too old", "aborted: over maxInFlight",
  * "cancelled"; a trip cancelled by Play / load / cancel() still writes its
  * "cancelled" fill.call, a trip settling after dispose() writes nothing),

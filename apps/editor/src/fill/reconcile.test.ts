@@ -54,8 +54,50 @@ describe("reconcileCells", () => {
     m.paintTile(14, 12, TILE.GRASS); // the person kept drawing, elsewhere
     const s = answer();
     const r = reconcileCells(s, then, m);
-    expect(r).toEqual({ suggestion: s, trimmed: 0, conflicts: [] });
+    expect(r).toEqual({ suggestion: s, trimmed: 0, repeated: 0, conflicts: [] });
     expect(r.suggestion).toBe(s);
+  });
+
+  it("drops only the adds that restate a tile the person already had, and moves the anchor", () => {
+    // The model re-sends the person's last step (13,13) before continuing the staircase.
+    const s = answer({
+      adds: [{ x: 13, y: 13, tile: TILE.GRASS }, ...answer().adds],
+      anchor: { x: 13, y: 13 },
+    });
+    const r = reconcileCells(s, then, m);
+    expect(r.reason).toBeUndefined();
+    expect(r).toMatchObject({ trimmed: 0, repeated: 1, conflicts: [] });
+    expect(r.suggestion?.adds).toEqual(answer().adds);
+    expect(r.suggestion?.entities).toEqual(s.entities);
+    expect(r.suggestion?.anchor).toEqual({ x: 15, y: 11 });
+    expect(s.adds).toHaveLength(3); // the input is untouched
+  });
+
+  it("keeps an add over a different tile, so the validator still rejects a real overlap", () => {
+    const s = answer({ adds: [{ x: 13, y: 13, tile: TILE.DIRT }, ...answer().adds] });
+    const r = reconcileCells(s, then, m);
+    expect(r).toMatchObject({ trimmed: 0, repeated: 0, conflicts: [] });
+    expect(r.suggestion).toBe(s);
+  });
+
+  it("drops an answer that only restates the level ('nothing new')", () => {
+    const s = answer({
+      adds: [
+        { x: 12, y: 14, tile: TILE.GRASS },
+        { x: 13, y: 13, tile: TILE.GRASS },
+      ],
+      entities: [],
+      anchor: { x: 12, y: 14 },
+    });
+    expect(reconcileCells(s, then, m)).toMatchObject({ suggestion: null, repeated: 2, trimmed: 0, reason: STALE.nothingNew });
+  });
+
+  it("calls it 'all cells drawn' when the person drew the rest of a partly restated answer", () => {
+    const s = answer({ adds: [{ x: 13, y: 13, tile: TILE.GRASS }, ...answer().adds] });
+    m.paintTile(15, 11, TILE.GRASS);
+    m.paintTile(16, 10, TILE.GRASS);
+    m.placeEntity("coin", 16, 9);
+    expect(reconcileCells(s, then, m)).toMatchObject({ suggestion: null, repeated: 1, trimmed: 3, reason: STALE.allDrawn });
   });
 
   it("trims cells the person has since drawn with the same tile, and moves the anchor", () => {

@@ -13,6 +13,12 @@
  *     drop "stale: too old".
  *  2. cells: for every cell the answer touches, compare the level at request
  *     time with the level now.
+ *       - an add on a cell that already held exactly that tile when the
+ *         request was built, and still does -> drop just that add: the
+ *         model restated the person's tile while continuing it (it would
+ *         otherwise fail the validator's "only adds to empty cells" and take
+ *         the whole answer with it). If nothing else is left -> drop
+ *         "stale: nothing new";
  *       - unchanged -> keep the cell;
  *       - the person has since put exactly what the answer proposes there
  *         (same tile, erased for a removal, same entity kind) -> trim it off:
@@ -50,6 +56,7 @@ export const STALE = {
   tooOld: "stale: too old",
   cellsDrawn: "stale: cells drawn",
   allDrawn: "stale: all cells drawn",
+  nothingNew: "stale: nothing new",
   newerShown: "stale: newer shown",
   newerDeclined: "stale: newer declined",
   areaLeft: "stale: area left",
@@ -86,12 +93,18 @@ const kindsAt = (r: CellReader, x: number, y: number): string =>
     .sort()
     .join(",");
 
-type CellFate = "keep" | "done" | "conflict";
+/**
+ * keep: the cell still needs the answer; done: the person drew it as proposed
+ * since the request; there: it already held exactly this before the request
+ * (the model restated the person's tile); conflict: drawn with something else.
+ */
+type CellFate = "keep" | "done" | "there" | "conflict";
 
 /** One add: the tile is what matters (accepting clears any entity in the cell). */
 function addFate(then: CellReader, now: CellReader, x: number, y: number, tile: number): CellFate {
+  const before = then.tileAt(x, y);
   const after = now.tileAt(x, y);
-  if (after === then.tileAt(x, y)) return "keep";
+  if (after === before) return before !== 0 && before === tile ? "there" : "keep";
   return after === tile ? "done" : "conflict";
 }
 
@@ -111,6 +124,12 @@ export interface CellsReconcile {
   suggestion: Suggestion | null;
   /** Items (adds, removes, entities) trimmed because the person drew exactly them. */
   trimmed: number;
+  /**
+   * Adds dropped because the cell already held that exact tile when the
+   * request was built (the model repeated the person's own tile while
+   * continuing it). They change nothing, so they are not a conflict.
+   */
+  repeated: number;
   /** Cells drawn with something else since the request (non-empty means dropped). */
   conflicts: Point[];
   reason?: StaleReason;
@@ -132,27 +151,31 @@ function anchorOf(s: Pick<Suggestion, "kind" | "adds" | "removes" | "entities">,
 export function reconcileCells(s: Suggestion, then: CellReader, now: CellReader): CellsReconcile {
   const conflicts: Point[] = [];
   let trimmed = 0;
+  let repeated = 0;
   const keep = <T extends { x: number; y: number }>(items: readonly T[], fate: (c: T) => CellFate): T[] =>
     items.filter((c) => {
       const f = fate(c);
       if (f === "conflict") conflicts.push({ x: c.x, y: c.y });
       else if (f === "done") trimmed++;
+      else if (f === "there") repeated++;
       return f === "keep";
     });
   const adds = keep(s.adds, (c) => addFate(then, now, c.x, c.y, c.tile));
   const removes = keep(s.removes, (c) => removeFate(then, now, c.x, c.y));
   const entities = keep(s.entities, (c) => entityFate(then, now, c.x, c.y, c.kind));
 
-  if (conflicts.length) return { suggestion: null, trimmed, conflicts, reason: STALE.cellsDrawn };
-  if (trimmed === 0) return { suggestion: s, trimmed, conflicts };
+  if (conflicts.length) return { suggestion: null, trimmed, repeated, conflicts, reason: STALE.cellsDrawn };
+  if (trimmed === 0 && repeated === 0) return { suggestion: s, trimmed, repeated, conflicts };
   if (adds.length + removes.length + entities.length === 0) {
-    return { suggestion: null, trimmed, conflicts, reason: STALE.allDrawn };
+    // Right but late when the person drew some of it; otherwise it only restated the level.
+    return { suggestion: null, trimmed, repeated, conflicts, reason: trimmed ? STALE.allDrawn : STALE.nothingNew };
   }
   const kept = { kind: s.kind, adds, removes, entities };
   const anchorKept = [...adds, ...removes, ...entities].some((c) => c.x === s.anchor.x && c.y === s.anchor.y);
   return {
     suggestion: { ...s, adds, removes, entities, anchor: anchorKept ? { ...s.anchor } : anchorOf(kept, s.anchor) },
     trimmed,
+    repeated,
     conflicts,
   };
 }
