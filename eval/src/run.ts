@@ -13,6 +13,7 @@
 import type { FillRequest, ModelAnswer, RenderedPrompt, Suggestion } from "../../apps/editor/src/contracts";
 import { renderFillPrompt, renderUserMessage, PROMPT_VERSION } from "../../apps/editor/src/fill/prompt";
 import { convertModelAnswer } from "../../apps/editor/src/fill/answer";
+import { reconcileCells, snapshotReader } from "../../apps/editor/src/fill/reconcile";
 import { logprobConfidence, sampleAgreement } from "../../apps/editor/src/fill/LLMFiller";
 import { config as liveConfig, DEFAULT_CONFIG } from "../../apps/editor/src/suggest/config";
 import type { AgentLike } from "../../apps/editor/src/verify/playability";
@@ -154,11 +155,18 @@ export async function scoreCase(
   base.coord = scoreCoords(answer, req, level);
   const conv = convertModelAnswer(answer, req, { filler: fillerName, requestHash: base.requestHash, latencyMs: call.latencyMs, id: `eval-${c.id}` });
   base.dropped = conv.dropped.length;
-  if (!conv.suggestion) {
+  // As the fill loop does before verifying: adds that restate a tile already
+  // in the level are dropped (the level does not change between request and answer here).
+  const cells = snapshotReader(level);
+  const restated = (s: Suggestion | null): Suggestion | null => (s ? reconcileCells(s, cells, cells).suggestion : null);
+  const suggestion = restated(conv.suggestion);
+  if (!suggestion) {
     base.validatorStage = "shape";
     base.firstTryOk = false;
     base.firstStage = "shape";
-    base.firstReason = "nothing usable left after converting the answer (all cells outside the window or invalid)";
+    base.firstReason = conv.suggestion
+      ? "nothing new: every add restates a tile already in the level"
+      : "nothing usable left after converting the answer (all cells outside the window or invalid)";
     return base;
   }
 
@@ -168,18 +176,18 @@ export async function scoreCase(
     fill: async (retry: FillRequest): Promise<Suggestion | null> => {
       if (local) {
         const a = local(retry);
-        return convertModelAnswer(a.answer, retry, { filler: fillerName, requestHash: hashRequest(retry), latencyMs: a.ms, attempts: 2, id: `eval-${c.id}-2` }).suggestion;
+        return restated(convertModelAnswer(a.answer, retry, { filler: fillerName, requestHash: hashRequest(retry), latencyMs: a.ms, attempts: 2, id: `eval-${c.id}-2` }).suggestion);
       }
       if (!deps.caller || cfg.model === "recorded") return null;
       const r = await deps.caller.call(renderFor(retry, cfg), { temperature: cfg.temperature, samples: 1 });
       if (r.error && !r.texts.length) throw new Error(r.error);
       const a = scoreSchema(r).answers[0];
       if (!a) return null;
-      return convertModelAnswer(a, retry, { filler: "llm", requestHash: hashRequest(retry), latencyMs: r.latencyMs, attempts: 2, id: `eval-${c.id}-2` }).suggestion;
+      return restated(convertModelAnswer(a, retry, { filler: "llm", requestHash: hashRequest(retry), latencyMs: r.latencyMs, attempts: 2, id: `eval-${c.id}-2` }).suggestion);
     },
   };
   const blocked = c.blocked ?? blockedFromRequest(req, level);
-  const v = await scoreVerification(level, req, conv.suggestion, sendBackFiller, {
+  const v = await scoreVerification(level, req, suggestion, sendBackFiller, {
     agent: deps.agent,
     agentCapMs: cfg.agentCapMs,
     sendBackIfUnderMs: gate,

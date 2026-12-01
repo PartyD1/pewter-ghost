@@ -749,6 +749,35 @@ describe("FillLoop speculation: calls are not cancelled, answers are reconciled"
   const outcomeOf = (seq: number) => outcomes.find((o) => o.seq === seq);
   const settled = (seq: number) => waitFor(() => !!outcomeOf(seq));
 
+  it("an answer that restates the person's steps before continuing them is shown without them", async () => {
+    await place(12, 14);
+    clock.advance(400);
+    await place(13, 13);
+    // Both steps already drawn when the request was built; the model sends them back with two new ones.
+    clock.set(3500);
+    filler.calls[1].answer(stairsAnswer([[12, 14], [13, 13], [14, 12], [15, 11]]));
+    await settled(2);
+    const o = outcomeOf(2)!;
+    expect(o.superseded).toBe(false);
+    expect(o.verify?.verdicts[0]).toMatchObject({ ok: true });
+    expect(o.offer?.status).toBe("shown");
+    expect(manager.shown?.adds.map((a) => [a.x, a.y])).toEqual([
+      [14, 12],
+      [15, 11],
+    ]);
+  });
+
+  it("an answer that only restates the person's tiles is dropped as 'nothing new'", async () => {
+    await place(12, 14);
+    clock.set(3100);
+    filler.calls[0].answer(stairsAnswer([[12, 14]]));
+    await settled(1);
+    expect(outcomeOf(1)).toMatchObject({ superseded: true, dropReason: "stale: nothing new" });
+    expect(manager.shown).toBeNull();
+    const call = fillCalls().find((c) => c.reason === "stale: nothing new");
+    expect(call && validateEvent(call, { strict: true }).ok).toBe(true);
+  });
+
   it("three placements, answers out of order: the 1st answer still fits after the 3rd placement and is shown; the 3rd replaces it; the late 2nd is stale", async () => {
     // A 3-step staircase at 400 ms per tile, as measured live.
     await place(12, 14);
