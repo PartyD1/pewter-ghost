@@ -83,7 +83,7 @@ describe("runSuite with a fake upstream", () => {
   it("drops re-sent tiles before verifying, as the app does", async () => {
     const cases = await quickCases(["gap-run-3"]);
     const c = cfg({ sendBack: "never" });
-    const resent = (req: FillRequest) => ({ ...nextToFrontier(req), adds: [{ x: req.frontier.x, y: req.frontier.y, tile: "grass" }] });
+    const resent = (req: FillRequest): ModelAnswer => ({ ...nextToFrontier(req), adds: [{ x: req.frontier.x, y: req.frontier.y, tile: "grass" }] });
     // Only the re-sent tile: nothing new.
     const only = await runSuite(cases, c, { caller: new UpstreamCaller(fakeModel(cases, c, resent)), agent });
     expect(only.cases[0]).toMatchObject({ firstTryOk: false, firstStage: "shape" });
