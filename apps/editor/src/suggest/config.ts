@@ -127,8 +127,10 @@ export interface GhostConfig {
   /**
    * Speculative calls allowed in flight at once per filler. A new placement
    * starts a new call and leaves the older ones running (their answers are
-   * reconciled when they arrive). Only when a new call would exceed this is
-   * the OLDEST call aborted (fill.call superseded, error "superseded").
+   * reconciled when they arrive). At this many, an automatic request waits for
+   * a slot (holdWhenFull); a Ctrl+Space request or patrol fix, or any request
+   * with holding off, aborts the OLDEST call instead (fill.call superseded,
+   * reason "aborted: over maxInFlight").
    */
   maxInFlight: number;
   /**
