@@ -140,7 +140,7 @@ export interface CallResult {
   error?: string;
   /** Served from the eval cache. */
   cached?: boolean;
-  usage?: { promptTokens?: number; outputTokens?: number };
+  usage?: { promptTokens?: number; outputTokens?: number; thinkingTokens?: number };
 }
 
 /** Per-case scores. */
@@ -159,6 +159,8 @@ export interface CaseResult {
   cached?: boolean;
   promptTokens?: number;
   outputTokens?: number;
+  /** Reasoning tokens the provider reported (thinking on). */
+  thinkingTokens?: number;
   /** Every sample parsed against the schema. */
   schemaOk: boolean;
   schemaError?: string;

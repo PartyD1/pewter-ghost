@@ -123,6 +123,7 @@ export async function scoreCase(
   if (call.cached) base.cached = true;
   if (call.usage?.promptTokens) base.promptTokens = call.usage.promptTokens;
   if (call.usage?.outputTokens) base.outputTokens = call.usage.outputTokens;
+  if (call.usage?.thinkingTokens) base.thinkingTokens = call.usage.thinkingTokens;
   if (!call.texts.length && !call.parsed?.length) {
     base.error = call.error ?? "no answer";
     return base;

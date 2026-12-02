@@ -19,7 +19,35 @@ npx tsx eval/src/cli.ts matrix --models gemini-2.5-flash-lite,gemini-3.7-flash  
 npx tsx eval/src/cli.ts dashboard --levels levels/saved        # G-29 -> eval/dashboard/index.html
 npx tsx eval/src/cli.ts export --format gemini                 # G-38 -> eval/data/export/finetune-gemini.jsonl
 npx tsx eval/src/cli.ts timing --logs proxy/.data/logs --train # G-36: llm vs cdhf vs jev -> eval/reports/timing.md
+npx tsx eval/src/cli.ts bench --models algo,gemini:gemini-3.7-flash,bayleaf:openrouter:z-ai/glm-5.3-flash \
+  --thinking off,1024,4096 --repeats 2 --e2e --perf --name lab   # eval/reports/bench-lab.{md,html,json}
 ```
+
+## Benchmark (`bench`, src/bench/)
+
+One command for a presentable benchmark of the whole system:
+
+- **Targets**: `--models provider:model[@thinking]` (gemini, openrouter, bayleaf; or algo / markov)
+  crossed with `--thinking` levels (`off`, a token budget, `default`, or `low`/`medium`/`high`
+  for OpenRouter/BayLeaf). Each cell calls the model through the proxy's own `provider.ts`
+  with the `.env` thinking settings replaced; a setting the provider rejects is flagged.
+- **Offline suite** (default on, `--no-offline`): every cell answers every case `--repeats`
+  times through the runner above. Headline: **delivered**, the share of all requests that would
+  show a verified ghost within the app's call budget (`--budget`, default `callTimeoutMs`).
+  Wilson or case-clustered bootstrap 95% intervals, paired McNemar tests against `--baseline`
+  and between thinking levels of one model (Holm-corrected), Mann-Whitney U on latency,
+  failure reasons, per-family rates, repeat stability, thinking tokens.
+- **End to end** (`--e2e`): a deterministic simulated designer redraws part of each reference
+  level (`--e2e-levels`) in real time while the app's FillLoop, ghost manager, timing policy,
+  patrol and verifier run unmodified; LLM targets go through LLMFiller and an in-process copy of
+  the proxy's /fill handler. Work saved, corrections, ghosts per minute, acceptance, agreement
+  with the reference level, time to first ghost, superseded / stale calls.
+- **Components** (`--perf`): request build, prompt render, parse, fillers, validator, agent
+  verify, and the agent beating each whole reference level.
+- **Findings**: what is going well, what is not, and notes, with thresholds in `bench/findings.ts`.
+
+Live calls are cached like `run`'s (key includes the target and repeat). A full sweep can be
+long: start with `--limit 5`.
 
 `timing` compares the three timing policies (`config.timing`). Live per
 condition: ghosts shown and kept, keep rate, kept per minute, fill calls and

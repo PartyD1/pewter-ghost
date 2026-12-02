@@ -112,6 +112,21 @@ describe("OpenRouterUpstream", () => {
     expect(res.model).toBe("gpt-test");
   });
 
+  it("reports reasoning tokens when the API counts them", async () => {
+    const m = mockFetch(
+      () =>
+        new Response(
+          JSON.stringify({
+            choices: [{ message: { content: "{}" }, finish_reason: "stop" }],
+            usage: { prompt_tokens: 10, completion_tokens: 50, completion_tokens_details: { reasoning_tokens: 40 } },
+          }),
+          { status: 200 },
+        ),
+    );
+    const res = await make(m.fetch).generate({ prompt, temperature: 0.2, samples: 1 });
+    expect(res.usage).toEqual({ promptTokens: 10, outputTokens: 50, thinkingTokens: 40 });
+  });
+
   it("samples = 2 makes two calls", async () => {
     const m = mockFetch((_c, n) => (n === 1 ? okResponse("a") : errResponse(500, "boom")));
     const res = await make(m.fetch, { logprobs: false }).generate({ prompt, temperature: 0.2, samples: 2 });

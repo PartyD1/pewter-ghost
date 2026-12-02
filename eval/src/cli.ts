@@ -28,6 +28,12 @@ import { compareReport, headline, runReport } from "./report";
 import { isLocalFiller } from "./fillers";
 import { DEFAULT_RUN_CONFIG, runSuite } from "./run";
 import { analyseTiming, timingMarkdown } from "./timing";
+import type { LoopAgent } from "../../apps/editor/src/session";
+import type { ProviderEnv } from "../../proxy/src/provider";
+import type { Upstream } from "../../proxy/src/upstream";
+import { DEFAULT_PLAN, envModelSpec, runBench, type BenchPlan } from "./bench/index";
+import { benchHtml, benchMarkdown } from "./bench/render";
+import type { Target } from "./bench/targets";
 import type { EvalCase, RunConfig, RunResult } from "./types";
 
 export const HELP = `Pewter Ghost offline suite
@@ -43,6 +49,8 @@ Commands
   dashboard   G-29: static HTML from session logs and saved levels -> eval/dashboard/index.html
   export      G-38: (request, accepted answer) pairs as JSONL for fine-tuning
   timing      G-36: llm vs cdhf vs jev timing from session logs; --train fits CDHF weights
+  bench       models x thinking budgets: offline suite, end-to-end sessions, component timings,
+              statistics and findings -> eval/reports/bench-<name>.{md,html,json}
   help        this text
 
 Requests (run, compare, calibrate, matrix)
@@ -70,6 +78,13 @@ matrix:  --models m1,m2 --windows 16x10,24x12,32x14 --summary-modes both|on|off
 dashboard: --logs <dir> --recordings <dir> --levels <dir> (subfolders = groups) --survey <json> --out <html>
 timing:  --logs <dir> --train (write eval/runs/cdhf-weights.json for config.cdhfWeights)
          --min-rejected 0.9 (share of hidden ghosts that must have been rejected) --report timing
+bench:   --models algo,markov,gemini:gemini-3.7-flash,openrouter:z-ai/glm-5.3-flash,bayleaf:openrouter:z-ai/glm-5.3-flash
+         (provider:model[@thinking]; default: algo, markov and the .env provider's model)
+         --thinking off,1024,4096,default,low|medium|high (crossed with every model; default off)
+         --repeats 1  --budget <app call budget ms>  --timeout <upstream deadline ms, default 60000>
+         --baseline <target id>  --no-offline  --perf [--perf-rounds 5]
+         --e2e [--e2e-levels parkour-1,maze-1,...] [--e2e-models ...] [--e2e-cols 36] [--e2e-col-ms 450]
+               [--e2e-burst 6] [--e2e-pause-ms 4000] [--e2e-react-ms 700] [--e2e-accept 0.6] [--e2e-tail-ms 4000]
 export:  --logs <dir> --recordings <dir> [--run <name>] --format gemini|openai|raw --system full|none --include-partial --out <file>
 `;
 
@@ -83,6 +98,8 @@ export interface CliDeps {
   /** Agent (default: an in-process AgentClient). */
   agent?: AgentLike & { dispose?: () => void };
   now?: () => Date;
+  /** Test hook for `bench`: upstreams instead of live providers. */
+  benchUpstream?: (t: Target) => Upstream;
 }
 
 const ensureDir = (f: string) => mkdirSync(path.dirname(f), { recursive: true });
@@ -111,6 +128,13 @@ class Ctx {
   }
   abs(p: string): string {
     return path.isAbsolute(p) ? p : path.resolve(this.deps.root, p);
+  }
+
+  /** The agent with patrol (the end-to-end loop needs it). */
+  get loopAgent(): LoopAgent {
+    const a = this.agent as Partial<LoopAgent>;
+    if (typeof a.patrol !== "function") throw new ArgError("bench needs an agent with patrol (the default AgentClient)");
+    return a as LoopAgent;
   }
 
   get agent(): AgentLike {
@@ -363,6 +387,63 @@ async function cmdTiming(c: Ctx): Promise<number> {
   return 0;
 }
 
+async function cmdBench(c: Ctx): Promise<number> {
+  const f = c.flags;
+  const envSpec = envModelSpec(c.deps.env as ProviderEnv);
+  const models = list(f, "models").length ? list(f, "models") : ["algo", "markov", ...(envSpec ? [envSpec] : [])];
+  const thinking = list(f, "thinking").length ? list(f, "thinking") : DEFAULT_PLAN.thinking;
+  const d = DEFAULT_PLAN.designer;
+  const plan: BenchPlan = {
+    ...DEFAULT_PLAN,
+    name: str(f, "name") ?? (c.deps.now ?? (() => new Date()))().toISOString().slice(0, 10),
+    models,
+    thinking,
+    repeats: num(f, "repeats", { int: true, min: 1, max: 20 }) ?? DEFAULT_PLAN.repeats,
+    budgetMs: num(f, "budget", { int: true, min: 100 }) ?? DEFAULT_PLAN.budgetMs,
+    timeoutMs: num(f, "timeout", { int: true, min: 1000 }) ?? DEFAULT_PLAN.timeoutMs,
+    temperature: num(f, "temperature", { min: 0, max: 2 }) ?? DEFAULT_PLAN.temperature,
+    concurrency: num(f, "concurrency", { int: true, min: 1, max: 32 }) ?? DEFAULT_PLAN.concurrency,
+    baseline: str(f, "baseline"),
+    offline: f.offline !== false,
+    e2e: bool(f, "e2e"),
+    e2eLevels: list(f, "e2e-levels").length ? list(f, "e2e-levels") : DEFAULT_PLAN.e2eLevels,
+    e2eModels: list(f, "e2e-models"),
+    designer: {
+      buildCols: num(f, "e2e-cols", { int: true, min: 1, max: 190 }) ?? d.buildCols,
+      colMs: num(f, "e2e-col-ms", { int: true, min: 0 }) ?? d.colMs,
+      burst: num(f, "e2e-burst", { int: true, min: 1 }) ?? d.burst,
+      pauseMs: num(f, "e2e-pause-ms", { int: true, min: 0 }) ?? d.pauseMs,
+      reactMs: num(f, "e2e-react-ms", { int: true, min: 0 }) ?? d.reactMs,
+      acceptAt: num(f, "e2e-accept", { min: 0, max: 1 }) ?? d.acceptAt,
+      tailMs: num(f, "e2e-tail-ms", { int: true, min: 0 }) ?? d.tailMs,
+    },
+    perf: bool(f, "perf"),
+    perfRounds: num(f, "perf-rounds", { int: true, min: 1, max: 100 }) ?? DEFAULT_PLAN.perfRounds,
+    refresh: bool(f, "refresh"),
+  };
+  if (!plan.offline && !plan.e2e && !plan.perf) throw new ArgError("nothing to run: --no-offline needs --e2e or --perf");
+  const inputs = list(f, "data").length ? list(f, "data").join(", ") : "eval/data";
+  const result = await runBench(plan, {
+    root: c.deps.root,
+    env: c.deps.env as ProviderEnv,
+    log: c.deps.log,
+    cases: () => c.cases(),
+    caseSources: `${inputs}${bool(f, "recordings-too") ? " + proxy recordings" : ""}`,
+    agent: c.loopAgent,
+    cache: c.deps.makeCaller ? undefined : new CallCache(c.p("eval/.cache/calls")),
+    upstream: c.deps.benchUpstream,
+    now: c.deps.now,
+  });
+  const base = c.p("eval/reports", `bench-${plan.name}`);
+  write(`${base}.json`, JSON.stringify(result, null, 1));
+  write(`${base}.md`, benchMarkdown(result));
+  write(`${base}.html`, benchHtml(result));
+  for (const m of result.offline) c.deps.log(`  ${m.id}: delivered ${(m.delivered.est * 100).toFixed(1)}%, first try ${(m.playFirstTry.est * 100).toFixed(1)}%, p50 ${Math.round(m.latency.p50.est)} ms, errors ${(m.errorRate.est * 100).toFixed(1)}%`);
+  for (const m of result.e2e ?? []) c.deps.log(`  e2e ${m.id}: work saved ${(m.savedShare.est * 100).toFixed(1)}%, ${m.ghostsShown} ghost(s), ${(m.acceptRate.est * 100).toFixed(0)}% accepted`);
+  c.deps.log(`report ${path.relative(c.deps.root, base)}.{md,html,json}`);
+  return 0;
+}
+
 async function cmdSeed(c: Ctx): Promise<number> {
   const cases = await buildSeedCases();
   const out = c.abs(str(c.flags, "out") ?? "eval/data/seed.jsonl");
@@ -396,6 +477,7 @@ export async function main(argv: readonly string[], deps: CliDeps): Promise<numb
     export: cmdExport,
     seed: cmdSeed,
     timing: cmdTiming,
+    bench: cmdBench,
   };
   const fn = commands[cmd];
   if (!fn) {
