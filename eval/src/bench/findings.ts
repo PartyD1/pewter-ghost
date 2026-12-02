@@ -152,6 +152,8 @@ export function computeFindings(r: Omit<BenchResult, "findings">): Findings {
       bad.push({ title: `${c.label}: too slow for the app`, detail: `Only ${pct(c.latency.withinBudget.est)} of answers arrive inside the ${secs(r.settings.budgetMs)} call budget (p90 ${secs(c.latency.p90)}).` });
     if (c.thinkingMismatch)
       bad.push({ title: `${c.label}: thinking setting was not applied`, detail: `Asked for ${c.thinkingRequested}; the provider rejected it, so the cell ran with ${c.thinkingApplied}. Read this cell as that setting.` });
+    if (!c.thinkingMismatch && /^\d+$/.test(c.thinking) && Number(c.thinking) > 0 && !(c.tokens.thinking > 0))
+      notes.push({ title: `${c.label}: no thinking tokens reported`, detail: `The budget was sent (${c.thinkingApplied}) but the provider reported no reasoning tokens, so the model may not have thought at all; compare its latency with the same model at "off".` });
     if (c.schemaOk.est < T.schemaBad) bad.push({ title: `${c.label}: malformed answers`, detail: `${pct(1 - c.schemaOk.est)} of answers fail the JSON schema.` });
   }
   if (llm.length && llm.every((c) => c.schemaOk.est >= T.schemaGood))
