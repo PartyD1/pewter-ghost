@@ -123,12 +123,17 @@ export function computeFindings(r: Omit<BenchResult, "findings">): Findings {
   // Against the rule-based filler.
   const algo = r.offline.find((c) => c.model === "algo");
   if (algo && ranked.length) {
-    const cmp = r.comparisons.find((c) => c.baseline === algo.id && c.id === ranked[0].id) ?? r.comparisons.find((c) => c.id === ranked[0].id);
+    const cmp = r.comparisons.find((c) => c.baseline === algo.id && c.id === ranked[0].id);
     const d = ranked[0].delivered.est - algo.delivered.est;
-    (d > 0 ? good : bad).push({
-      title: d > 0 ? "The model beats the rule-based filler" : "The rule-based filler matches or beats the model",
-      detail: `Delivered ${pct(ranked[0].delivered.est)} (${ranked[0].label}) against ${pct(algo.delivered.est)} for algo${cmp && cmp.baseline === algo.id ? ` (paired McNemar ${pv(cmp.pAdj)} after Holm correction)` : ""}.`,
-    });
+    const detail = `Delivered ${pct(ranked[0].delivered.est)} (${ranked[0].label}) against ${pct(algo.delivered.est)} for algo${cmp ? ` (paired McNemar ${pv(cmp.pAdj)} after Holm correction)` : ""}.`;
+    if (cmp && cmp.pAdj < T.alpha) (d > 0 ? good : bad).push({ title: d > 0 ? "The best model beats the rule-based filler" : "The rule-based filler beats every model", detail });
+    else
+      bad.push({
+        title: "No model is clearly better than the rule-based filler",
+        detail: `${detail} On these offline cases the difference is within noise; the models' advantage has to show elsewhere (variety, harder situations, end to end).`,
+      });
+    const worse = r.comparisons.filter((c) => c.baseline === algo.id && c.pAdj < T.alpha && c.deliveredDiff.est < 0);
+    if (worse.length) notes.push({ title: `${worse.length} configuration(s) are significantly worse than the rule-based filler`, detail: worse.map((c) => `${c.id} (${(c.deliveredDiff.est * 100).toFixed(0)} pt, ${pv(c.pAdj)})`).join("; ") + "." });
   }
 
   // Thinking.
@@ -145,6 +150,18 @@ export function computeFindings(r: Omit<BenchResult, "findings">): Findings {
     else notes.push({ ...f, detail: f.detail + " No difference in delivered rate is significant at this sample size." });
   }
 
+  const models = new Map<string, CellMetrics[]>();
+  for (const c of llm) models.set(`${c.provider}:${c.model}`, [...(models.get(`${c.provider}:${c.model}`) ?? []), c]);
+  for (const [, g] of models) {
+    const off = g.find((c) => c.thinking === "off");
+    const budgets = g.filter((c) => /^\d+$/.test(c.thinking) && Number(c.thinking) > 0);
+    if (off && budgets.length && off.tokens.thinking > 0 && budgets.every((c) => c.tokens.thinking < 1.5 * off.tokens.thinking))
+      notes.push({
+        title: `${off.label.replace(/ · think off$/, "")}: the thinking budget changes nothing`,
+        detail: `It reasons about ${Math.round(off.tokens.thinking)} tokens per call even at "off" and ${budgets.map((c) => `${Math.round(c.tokens.thinking)} at ${c.thinking}`).join(", ")}; the provider does not honour the setting, so its thinking cells are repeats of one configuration.`,
+      });
+  }
+
   for (const c of llm) {
     if (c.errorRate.est > T.errorRate)
       bad.push({ title: `${c.label}: ${pct(c.errorRate.est)} of calls fail`, detail: `${pct(c.timeoutRate.est)} time out. Top failure: ${c.failures[0]?.key ?? "n/a"}.` });
@@ -152,6 +169,8 @@ export function computeFindings(r: Omit<BenchResult, "findings">): Findings {
       bad.push({ title: `${c.label}: too slow for the app`, detail: `Only ${pct(c.latency.withinBudget.est)} of answers arrive inside the ${secs(r.settings.budgetMs)} call budget (p90 ${secs(c.latency.p90)}).` });
     if (c.thinkingMismatch)
       bad.push({ title: `${c.label}: thinking setting was not applied`, detail: `Asked for ${c.thinkingRequested}; the provider rejected it, so the cell ran with ${c.thinkingApplied}. Read this cell as that setting.` });
+    if (/^\d+$/.test(c.thinking) && Number(c.thinking) > 0 && c.tokens.thinking > 1.5 * Number(c.thinking))
+      notes.push({ title: `${c.label}: budget not enforced`, detail: `Asked for at most ${c.thinking} thinking tokens; the provider reported ${Math.round(c.tokens.thinking)} per call on average.` });
     if (!c.thinkingMismatch && /^\d+$/.test(c.thinking) && Number(c.thinking) > 0 && !(c.tokens.thinking > 0))
       notes.push({ title: `${c.label}: no thinking tokens reported`, detail: `The budget was sent (${c.thinkingApplied}) but the provider reported no reasoning tokens, so the model may not have thought at all; compare its latency with the same model at "off".` });
     if (c.schemaOk.est < T.schemaBad) bad.push({ title: `${c.label}: malformed answers`, detail: `${pct(1 - c.schemaOk.est)} of answers fail the JSON schema.` });
@@ -220,7 +239,11 @@ export function computeFindings(r: Omit<BenchResult, "findings">): Findings {
     for (const m of e2e) {
       if (m.supersededShare > T.superseded) notes.push({ title: `${m.label}: most calls are thrown away`, detail: `${pct(m.supersededShare)} of calls were superseded (${pct(m.staleShare)} stale), ${m.callsPerShownGhost.toFixed(1)} answered calls per shown ghost.` });
       if (m.errorShare > T.errorRate) bad.push({ title: `${m.label}: calls fail end to end`, detail: `${pct(m.errorShare)} of loop calls errored.` });
-      if (m.badSessions) bad.push({ title: `${m.label}: ${m.badSessions} broken session(s)`, detail: "A session errored or the level did not end as the target; see the session table." });
+      const errored = (r.e2eSessions ?? []).filter((x) => x.target === m.id && x.error).length;
+      const differ = m.badSessions - errored;
+      if (errored) bad.push({ title: `${m.label}: ${errored} session(s) errored`, detail: "See the session table." });
+      if (differ > 0)
+        notes.push({ title: `${m.label}: ghosts edited columns already drawn`, detail: `In ${differ} session(s) the designer accepted a ghost that changed columns it had already finished, and the level ended differing from the reference there.` });
     }
   }
 

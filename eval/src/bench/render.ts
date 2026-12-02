@@ -24,6 +24,12 @@ const tok = (v: number) => (Number.isFinite(v) && v > 0 ? Math.round(v).toLocale
 const pv = (p: number) => (!Number.isFinite(p) ? "n/a" : p < 0.001 ? "<0.001" : p.toFixed(3));
 const md = (s: string) => s.replace(/\|/g, "\\|");
 
+/** "bayleaf:openrouter:z-ai/glm-5.3-flash" -> "glm-5.3-flash (bayleaf)"; Gemini ids stay bare. */
+export function modelName(provider: string, model: string): string {
+  const short = model.split(/[/:]/).pop() ?? model;
+  return provider === "gemini" || provider === "local" ? short : `${short} (${provider})`;
+}
+
 function sortCells(cells: readonly CellMetrics[]): CellMetrics[] {
   return [...cells].sort((a, b) => b.delivered.est - a.delivered.est || a.latency.p50.est - b.latency.p50.est);
 }
@@ -145,7 +151,7 @@ function methodology(r: BenchResult): string[] {
 // HTML
 // ---------------------------------------------------------------------------
 
-const SERIES = 6;
+const SERIES = 8;
 
 function svgWrap(w: number, h: number, body: string, label: string, minW = 560): string {
   return `<div class="chart-scroll"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" style="min-width:${minW}px">${body}</svg></div>`;
@@ -156,7 +162,7 @@ const tip = (s: string) => ` data-tip="${esc(s)}"`;
 /** Horizontal bars with 95% interval whiskers. */
 function barsWithCi(rows: { label: string; v: { est: number; lo: number; hi: number }; note?: string; muted?: boolean }[], title: string, fmt: (v: number) => string): string {
   const W = 760;
-  const L = 250;
+  const L = 310;
   const R = 60;
   const rowH = 28;
   const H = 30 + rows.length * rowH + 24;
@@ -166,7 +172,7 @@ function barsWithCi(rows: { label: string; v: { est: number; lo: number; hi: num
   rows.forEach((r, i) => {
     const y = 26 + i * rowH;
     const v = Number.isFinite(r.v.est) ? r.v.est : 0;
-    b += `<text class="rowlabel" x="${L - 10}" y="${y + 13}" text-anchor="end">${esc(r.label.length > 38 ? r.label.slice(0, 37) + "…" : r.label)}</text>`;
+    b += `<text class="rowlabel" x="${L - 10}" y="${y + 13}" text-anchor="end">${esc(r.label.length > 46 ? r.label.slice(0, 45) + "…" : r.label)}</text>`;
     b += `<g class="mark"${tip(`${r.label}: ${ci(r.v, 1)}${r.note ? ` · ${r.note}` : ""}`)}><rect class="hit" x="${L}" y="${y}" width="${W - L - R}" height="${rowH - 6}"/>`;
     b += `<rect class="${r.muted ? "bar muted" : "bar"}" x="${L}" y="${y + 3}" width="${Math.max(0, x(v) - L)}" height="${rowH - 12}" rx="3"/>`;
     if (Number.isFinite(r.v.lo)) b += `<line class="whisker" x1="${x(r.v.lo)}" x2="${x(r.v.hi)}" y1="${y + 11}" y2="${y + 11}"/><line class="whisker" x1="${x(r.v.lo)}" x2="${x(r.v.lo)}" y1="${y + 6}" y2="${y + 16}"/><line class="whisker" x1="${x(r.v.hi)}" x2="${x(r.v.hi)}" y1="${y + 6}" y2="${y + 16}"/>`;
@@ -202,17 +208,23 @@ function scatter(cells: readonly CellMetrics[]): string {
     .sort((a, b) => a.latency.p50.est - b.latency.p50.est);
   if (front.length > 1) b += `<polyline class="front" points="${front.map((p) => `${lx(p.latency.p50.est)},${ly(p.delivered.est)}`).join(" ")}"/>`;
   const frontIds = new Set(front.map((p) => p.id));
-  const models = [...new Set(pts.map((p) => p.model))];
+  const models = [...new Set(pts.filter((p) => p.provider !== "local").map((p) => `${p.provider}:${p.model}`))];
+  const cls = (p: CellMetrics) => (p.provider === "local" ? "local" : `s${(models.indexOf(`${p.provider}:${p.model}`) % SERIES) + 1}`);
   pts.forEach((p) => {
     const cx = lx(p.latency.p50.est);
     const cy = ly(p.delivered.est);
-    const k = (models.indexOf(p.model) % SERIES) + 1;
     b += `<g class="mark"${tip(`${p.label}: delivered ${ci(p.delivered, 1)}, median ${secs(p.latency.p50.est, 2)}${frontIds.has(p.id) ? " · on the Pareto front" : ""}`)}><circle class="hit" cx="${cx}" cy="${cy}" r="14"/>`;
     if (Number.isFinite(p.delivered.lo)) b += `<line class="whisker" x1="${cx}" x2="${cx}" y1="${ly(p.delivered.hi)}" y2="${ly(p.delivered.lo)}"/>`;
-    b += `<circle class="dot s${k}" cx="${cx}" cy="${cy}" r="${frontIds.has(p.id) ? 7 : 5.5}"/></g>`;
+    b += `<circle class="dot ${cls(p)}" cx="${cx}" cy="${cy}" r="${frontIds.has(p.id) ? 7 : 5.5}"/></g>`;
     if (frontIds.has(p.id) || pts.length <= 8) b += `<text class="dotlabel" x="${cx + 10}" y="${cy - 8}">${esc(p.provider === "local" ? p.model : `${p.model.split(/[/:]/).pop()} · ${p.thinking}`)}</text>`;
   });
-  const legend = models.map((m, i) => `<span class="key"><i class="sw s${(i % SERIES) + 1}"></i>${esc(m.split(/[/:]/).pop() ?? m)}</span>`).join("");
+  const legend =
+    models
+      .map((m, i) => {
+        const [prov, ...rest] = m.split(":");
+        return `<span class="key"><i class="sw s${(i % SERIES) + 1}"></i>${esc(modelName(prov, rest.join(":")))}</span>`;
+      })
+      .join("") + (pts.some((p) => p.provider === "local") ? `<span class="key"><i class="sw local"></i>no-model fillers (algo, markov)</span>` : "");
   return `<div class="legend">${legend}<span class="key"><i class="sw-line"></i>Pareto front</span></div>` + svgWrap(W, H, b, "Delivered rate against median latency");
 }
 
@@ -232,7 +244,8 @@ function heatmap(cells: readonly CellMetrics[], value: (c: CellMetrics) => numbe
   };
   let h = `<div class="table-scroll"><table class="heat"><caption>${esc(title)}</caption><thead><tr><th scope="col">model</th>${levels.map((l) => `<th scope="col">think ${esc(l)}</th>`).join("")}</tr></thead><tbody>`;
   for (const m of models) {
-    h += `<tr><th scope="row">${esc(m.replace(/^gemini:/, ""))}</th>`;
+    const [prov, ...rest] = m.split(":");
+    h += `<tr><th scope="row">${esc(modelName(prov, rest.join(":")))}</th>`;
     for (const l of levels) {
       const c = llm.find((x) => `${x.provider}:${x.model}` === m && x.thinking === l);
       const v = c ? value(c) : NaN;
@@ -246,7 +259,7 @@ function heatmap(cells: readonly CellMetrics[], value: (c: CellMetrics) => numbe
 /** 100% stacked bars of what happened to every call. */
 function outcomeBars(cells: readonly CellMetrics[]): string {
   const W = 760;
-  const L = 250;
+  const L = 310;
   const R = 16;
   const rowH = 26;
   const rows = sortCells(cells);
@@ -255,7 +268,7 @@ function outcomeBars(cells: readonly CellMetrics[]): string {
   const keys = outcomeShares(rows[0]);
   rows.forEach((c, i) => {
     const y = 12 + i * rowH;
-    b += `<text class="rowlabel" x="${L - 10}" y="${y + 13}" text-anchor="end">${esc(c.label.length > 38 ? c.label.slice(0, 37) + "…" : c.label)}</text>`;
+    b += `<text class="rowlabel" x="${L - 10}" y="${y + 13}" text-anchor="end">${esc(c.label.length > 46 ? c.label.slice(0, 45) + "…" : c.label)}</text>`;
     let x = L;
     outcomeShares(c).forEach((o, k) => {
       const w = o.share * (W - L - R);
@@ -273,7 +286,7 @@ function latencyBoxes(cells: readonly CellMetrics[], budgetMs: number): string {
   const rows = sortCells(cells).filter((c) => c.latency.samples.length);
   if (!rows.length) return "";
   const W = 760;
-  const L = 250;
+  const L = 310;
   const R = 24;
   const rowH = 26;
   const H = 18 + rows.length * rowH + 30;
@@ -294,7 +307,7 @@ function latencyBoxes(cells: readonly CellMetrics[], budgetMs: number): string {
     const y = 14 + i * rowH;
     const s = c.latency.samples;
     const q = (p: number) => quantile(s, p);
-    b += `<text class="rowlabel" x="${L - 10}" y="${y + 12}" text-anchor="end">${esc(c.label.length > 38 ? c.label.slice(0, 37) + "…" : c.label)}</text>`;
+    b += `<text class="rowlabel" x="${L - 10}" y="${y + 12}" text-anchor="end">${esc(c.label.length > 46 ? c.label.slice(0, 45) + "…" : c.label)}</text>`;
     b += `<g class="mark"${tip(`${c.label}: p10 ${secs(q(0.1), 2)} · p25 ${secs(q(0.25), 2)} · median ${secs(q(0.5), 2)} · p75 ${secs(q(0.75), 2)} · p90 ${secs(q(0.9), 2)} (${s.length} calls)`)}><rect class="hit" x="${L}" y="${y}" width="${W - L - R}" height="${rowH - 4}"/>`;
     b += `<line class="whisker" x1="${lx(q(0.1))}" x2="${lx(q(0.9))}" y1="${y + 8}" y2="${y + 8}"/>`;
     b += `<rect class="box" x="${lx(q(0.25))}" y="${y + 1}" width="${Math.max(2, lx(q(0.75)) - lx(q(0.25)))}" height="14" rx="3"/>`;
@@ -333,7 +346,7 @@ const CSS = `
 :root{
   --bg:#f7f8f9;--surface:#fdfdfd;--ink:#14171a;--ink-2:#4b5258;--muted:#848b91;--rule:#e1e4e7;--axis:#c3c8cc;
   --accent:#2a78d6;--good:#0b7a0b;--bad:#c23434;--note:#6a7178;
-  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#6250d6;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;--local:#9aa1a7;
   --q1:#e8f1fc;--q2:#cde2fb;--q3:#9ec5f4;--q4:#6da7ec;--q5:#3987e5;--q6:#256abf;--q7:#184f95;
   --qi-light:#0b0b0b;--qi-dark:#ffffff;
   --font-text:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -342,13 +355,13 @@ const CSS = `
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f1113;--surface:#181b1e;--ink:#eef0f2;--ink-2:#c0c6cb;--muted:#8a9197;--rule:#2a2f33;--axis:#3a4046;
   --accent:#3987e5;--good:#3fb93f;--bad:#ef6b6b;--note:#9aa1a7;
-  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;--local:#6b7278;
   --q1:#1b2633;--q2:#1d3550;--q3:#184f95;--q4:#1c5cab;--q5:#2a78d6;--q6:#5598e7;--q7:#9ec5f4;
   --qi-light:#eef0f2;--qi-dark:#0b0b0b;color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f1113;--surface:#181b1e;--ink:#eef0f2;--ink-2:#c0c6cb;--muted:#8a9197;--rule:#2a2f33;--axis:#3a4046;
   --accent:#3987e5;--good:#3fb93f;--bad:#ef6b6b;--note:#9aa1a7;
-  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;--local:#6b7278;
   --q1:#1b2633;--q2:#1d3550;--q3:#184f95;--q4:#1c5cab;--q5:#2a78d6;--q6:#5598e7;--q7:#9ec5f4;
   --qi-light:#eef0f2;--qi-dark:#0b0b0b;color-scheme:dark}
 *{box-sizing:border-box}
@@ -374,6 +387,7 @@ header{display:grid;gap:10px}
 .finds strong{color:var(--ink)}
 .pill{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font:600 12px var(--font-data);color:var(--surface)}
 .pill.good{background:var(--good)}.pill.bad{background:var(--bad)}.pill.note{background:var(--note)}
+.heatgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:16px;align-items:start}
 .panel{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:16px;display:grid;gap:10px;min-width:0}
 .chart-scroll,.table-scroll{overflow-x:auto;min-width:0}
 svg{width:100%;height:auto;display:block;font-family:var(--font-text)}
@@ -395,6 +409,7 @@ svg{width:100%;height:auto;display:block;font-family:var(--font-text)}
 .mark:hover .bar,.mark:hover .box,.mark:hover .dot{filter:brightness(1.12)}
 .s1{fill:var(--s1);background:var(--s1)}.s2{fill:var(--s2);background:var(--s2)}.s3{fill:var(--s3);background:var(--s3)}
 .s4{fill:var(--s4);background:var(--s4)}.s5{fill:var(--s5);background:var(--s5)}.s6{fill:var(--s6);background:var(--s6)}
+.s7{fill:var(--s7);background:var(--s7)}.s8{fill:var(--s8);background:var(--s8)}.local{fill:var(--local);background:var(--local)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2)}
 .key{display:inline-flex;align-items:center;gap:6px}
 .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
@@ -460,7 +475,7 @@ export function benchHtml(r: BenchResult): string {
   out.push(`<section>${h2("Quality against speed")}<p>Each dot is a configuration; colour is the model. The dashed line joins the Pareto front: no other configuration is both faster and better.</p><div class="panel">${scatter(cells)}</div></section>`);
 
   if (llm.length) {
-    out.push(`<section>${h2("Models × thinking budget")}<p>Darker is better in each grid. ⚠ marks a cell whose thinking setting the provider rejected.</p><div class="findings">`);
+    out.push(`<section>${h2("Models × thinking budget")}<p>Darker is better in each grid. ⚠ marks a cell whose thinking setting the provider rejected.</p><div class="heatgrid">`);
     out.push(`<div class="panel">${heatmap(cells, (c) => c.delivered.est, (v) => pct(v), "Delivered rate")}</div>`);
     out.push(`<div class="panel">${heatmap(cells, (c) => c.playFirstTry.est, (v) => pct(v), "First-try playable (of acting answers)")}</div>`);
     out.push(`<div class="panel">${heatmap(cells, (c) => c.latency.p50.est, (v) => secs(v, 2), "Median latency", false)}</div>`);
