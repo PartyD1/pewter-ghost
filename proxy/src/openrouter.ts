@@ -92,7 +92,7 @@ interface ChatChoice {
 }
 interface ChatResponse {
   choices?: ChatChoice[];
-  usage?: { prompt_tokens?: number; completion_tokens?: number };
+  usage?: { prompt_tokens?: number; completion_tokens?: number; completion_tokens_details?: { reasoning_tokens?: number } | null };
   error?: { message?: string; type?: string; code?: string | number } | string;
 }
 
@@ -254,7 +254,11 @@ export class OpenRouterUpstream implements Upstream {
 
 function usageOf(r: ChatResponse): UpstreamResult["usage"] {
   const u = r.usage;
-  return u ? { promptTokens: u.prompt_tokens, outputTokens: u.completion_tokens } : undefined;
+  if (!u) return undefined;
+  const out: NonNullable<UpstreamResult["usage"]> = { promptTokens: u.prompt_tokens, outputTokens: u.completion_tokens };
+  const reasoning = u.completion_tokens_details?.reasoning_tokens;
+  if (typeof reasoning === "number") out.thinkingTokens = reasoning;
+  return out;
 }
 
 function scrub(text: string, key: string): string {

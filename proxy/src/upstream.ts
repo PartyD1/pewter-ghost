@@ -18,7 +18,8 @@ export interface UpstreamResult {
   model: string;
   /** Per-sample errors (same length as texts) when some but not all samples failed. */
   sampleErrors?: (string | null)[];
-  usage?: { promptTokens?: number; outputTokens?: number };
+  /** thinkingTokens: tokens spent reasoning, when the provider reports them (Gemini thoughtsTokenCount, OpenRouter reasoning_tokens). */
+  usage?: { promptTokens?: number; outputTokens?: number; thinkingTokens?: number };
 }
 
 export type UpstreamErrorKind = "timeout" | "http" | "network" | "config" | "bad-response";

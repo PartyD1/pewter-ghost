@@ -64,7 +64,7 @@ interface GeminiCandidate {
 interface GeminiResponse {
   candidates?: GeminiCandidate[];
   promptFeedback?: { blockReason?: string };
-  usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number };
+  usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
   error?: { code?: number; message?: string; status?: string };
 }
 
@@ -214,7 +214,10 @@ export class GeminiUpstream implements Upstream {
 
 function usageOf(r: GeminiResponse): UpstreamResult["usage"] {
   const u = r.usageMetadata;
-  return u ? { promptTokens: u.promptTokenCount, outputTokens: u.candidatesTokenCount } : undefined;
+  if (!u) return undefined;
+  const out: NonNullable<UpstreamResult["usage"]> = { promptTokens: u.promptTokenCount, outputTokens: u.candidatesTokenCount };
+  if (u.thoughtsTokenCount !== undefined) out.thinkingTokens = u.thoughtsTokenCount;
+  return out;
 }
 
 function scrub(text: string, key: string): string {
