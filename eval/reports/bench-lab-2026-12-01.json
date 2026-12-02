@@ -1,0 +1,7026 @@
+{
+ "name": "lab-2026-12-01",
+ "startedAt": "2026-12-02T00:11:58.596Z",
+ "finishedAt": "2026-12-02T01:51:48.364Z",
+ "commit": "f715dc9",
+ "promptVersion": "fill.v1-f684c7a5",
+ "machine": {
+  "platform": "darwin arm64",
+  "cpus": 10,
+  "node": "24.20.0"
+ },
+ "settings": {
+  "models": [
+   "algo",
+   "markov",
+   "gemini:gemini-3.7-flash",
+   "gemini:gemini-3.8-flash",
+   "gemini:gemini-2.5-flash",
+   "bayleaf:openrouter:z-ai/glm-5.3-flash",
+   "bayleaf:openrouter:deepseek/deepseek-v4.1-flash",
+   "bayleaf:openrouter:openai/gpt-oss-120b"
+  ],
+  "thinking": [
+   "off",
+   "1024",
+   "4096"
+  ],
+  "repeats": 1,
+  "cases": 52,
+  "caseSources": "eval/data",
+  "budgetMs": 15000,
+  "temperature": 0.2,
+  "baseline": "algo",
+  "designer": {
+   "buildCols": 36,
+   "colMs": 450,
+   "burst": 6,
+   "pauseMs": 4000,
+   "reactMs": 700,
+   "acceptAt": 0.6,
+   "tailMs": 4000
+  },
+  "e2eLevels": [
+   "parkour-1",
+   "maze-1",
+   "collect-a-thon-1",
+   "story-1",
+   "speedrun-1"
+  ]
+ },
+ "skipped": [],
+ "offline": [
+  {
+   "id": "algo",
+   "label": "algo",
+   "provider": "local",
+   "model": "algo",
+   "thinking": "-",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 45,
+    "n": 52,
+    "est": 0.8653846153846154,
+    "lo": 0.7472667972459202,
+    "hi": 0.9332311833096709
+   },
+   "playFirstTry": {
+    "k": 39,
+    "n": 45,
+    "est": 0.8666666666666667,
+    "lo": 0.7382269805345257,
+    "hi": 0.9374285128896779
+   },
+   "playAfterSendBack": {
+    "k": 43,
+    "n": 45,
+    "est": 0.9555555555555556,
+    "lo": 0.8517248911534567,
+    "hi": 0.987725873403887
+   },
+   "delivered": {
+    "k": 39,
+    "n": 52,
+    "est": 0.75,
+    "lo": 0.6179354194587419,
+    "hi": 0.8476684619740309
+   },
+   "expectMet": {
+    "k": 18,
+    "n": 30,
+    "est": 0.6,
+    "lo": 0.42320360121215705,
+    "hi": 0.7540937198355525
+   },
+   "coordAccuracy": {
+    "k": 44,
+    "n": 45,
+    "est": 0.9777777777777777,
+    "lo": 0.8843331811799517,
+    "hi": 0.9960664011606768
+   },
+   "latency": {
+    "p50": {
+     "est": 1,
+     "lo": 0,
+     "hi": 1
+    },
+    "p90": 1,
+    "p99": 3.960000000000008,
+    "mean": 0.6730769230769231,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     6,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "tokens": {
+    "prompt": null,
+    "output": null,
+    "thinking": 0
+   },
+   "calibrationAuc": 0.5042735042735043,
+   "meanConfidence": 0.6753333333333337,
+   "distinctTagsPerSession": 2.625,
+   "varietyViolations": 1,
+   "stages": {
+    "ok": 39,
+    "measure": 4,
+    "rules": 2
+   },
+   "outcomes": {
+    "delivered": 39,
+    "slow": 0,
+    "verify": 6,
+    "declined": 7,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 3,
+     "share": 0.057692307692307696,
+     "example": "stairs-floating-over-pit"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: # coins at x=#..# lie flat on the floor (row #); in a coin level put coins on th",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "coins-flat-on-floor"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "maze": {
+     "k": 5,
+     "n": 5,
+     "est": 1,
+     "lo": 0.5655175313406071,
+     "hi": 1
+    },
+    "patrol": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "enemies": {
+     "k": 3,
+     "n": 3,
+     "est": 1,
+     "lo": 0.43850296436068037,
+     "hi": 1
+    },
+    "misc": {
+     "k": 12,
+     "n": 13,
+     "est": 0.9230769230769231,
+     "lo": 0.666860488286395,
+     "hi": 0.986289578909774
+    }
+   },
+   "thinkingApplied": "-",
+   "thinkingRequested": "-",
+   "thinkingMismatch": false,
+   "wallMs": 425
+  },
+  {
+   "id": "markov",
+   "label": "markov",
+   "provider": "local",
+   "model": "markov",
+   "thinking": "-",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 39,
+    "n": 52,
+    "est": 0.75,
+    "lo": 0.6179354194587419,
+    "hi": 0.8476684619740309
+   },
+   "playFirstTry": {
+    "k": 38,
+    "n": 39,
+    "est": 0.9743589743589743,
+    "lo": 0.8681900970295746,
+    "hi": 0.9954592969492493
+   },
+   "playAfterSendBack": {
+    "k": 39,
+    "n": 39,
+    "est": 1,
+    "lo": 0.9103331450047065,
+    "hi": 1
+   },
+   "delivered": {
+    "k": 38,
+    "n": 52,
+    "est": 0.7307692307692307,
+    "lo": 0.5974778005522976,
+    "hi": 0.8323103976933388
+   },
+   "expectMet": {
+    "k": 11,
+    "n": 30,
+    "est": 0.36666666666666664,
+    "lo": 0.21873920712263448,
+    "hi": 0.5448643648137528
+   },
+   "coordAccuracy": {
+    "k": 37,
+    "n": 39,
+    "est": 0.9487179487179487,
+    "lo": 0.8311435982403941,
+    "hi": 0.9858220447125474
+   },
+   "latency": {
+    "p50": {
+     "est": 2,
+     "lo": 1,
+     "hi": 2
+    },
+    "p90": 2,
+    "p99": 4.490000000000002,
+    "mean": 1.4615384615384615,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     5,
+     2,
+     2,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     1,
+     2,
+     1,
+     1,
+     0,
+     0,
+     2,
+     2,
+     0,
+     1,
+     2,
+     1,
+     3,
+     4,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     0,
+     1,
+     1,
+     0,
+     1,
+     2,
+     2,
+     0,
+     1
+    ]
+   },
+   "tokens": {
+    "prompt": null,
+    "output": null,
+    "thinking": 0
+   },
+   "calibrationAuc": 0.9078947368421053,
+   "meanConfidence": 0.5487179487179489,
+   "distinctTagsPerSession": 2.125,
+   "varietyViolations": 1,
+   "stages": {
+    "ok": 38,
+    "measure": 1
+   },
+   "outcomes": {
+    "delivered": 38,
+    "slow": 0,
+    "verify": 1,
+    "declined": 13,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 7,
+     "n": 7,
+     "est": 1,
+     "lo": 0.6456695613241317,
+     "hi": 1
+    },
+    "gaps": {
+     "k": 7,
+     "n": 7,
+     "est": 1,
+     "lo": 0.6456695613241317,
+     "hi": 1
+    },
+    "platforms": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "coins": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "maze": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "patrol": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "enemies": {
+     "k": 3,
+     "n": 3,
+     "est": 1,
+     "lo": 0.43850296436068037,
+     "hi": 1
+    },
+    "misc": {
+     "k": 11,
+     "n": 13,
+     "est": 0.8461538461538461,
+     "lo": 0.5776536874893673,
+     "hi": 0.9567418220347709
+    }
+   },
+   "thinkingApplied": "-",
+   "thinkingRequested": "-",
+   "thinkingMismatch": false,
+   "wallMs": 253
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@off",
+   "label": "gemini-3.7-flash · think off",
+   "provider": "gemini",
+   "model": "gemini-3.7-flash",
+   "thinking": "off",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 1,
+    "n": 52,
+    "est": 0.019230769230769232,
+    "lo": 0.0034028080333148927,
+    "hi": 0.10120511228827589
+   },
+   "timeoutRate": {
+    "k": 17,
+    "n": 52,
+    "est": 0.3269230769230769,
+    "lo": 0.2152207438442416,
+    "hi": 0.46243810747153113
+   },
+   "schemaOk": {
+    "k": 51,
+    "n": 51,
+    "est": 1,
+    "lo": 0.9299533790738349,
+    "hi": 0.9999999999999999
+   },
+   "actRate": {
+    "k": 49,
+    "n": 51,
+    "est": 0.9607843137254902,
+    "lo": 0.8678369424018634,
+    "hi": 0.989178916744612
+   },
+   "playFirstTry": {
+    "k": 40,
+    "n": 49,
+    "est": 0.8163265306122449,
+    "lo": 0.68642397281645,
+    "hi": 0.9002365898610293
+   },
+   "playAfterSendBack": {
+    "k": 43,
+    "n": 49,
+    "est": 0.8775510204081632,
+    "lo": 0.757556025924438,
+    "hi": 0.9426517424325533
+   },
+   "delivered": {
+    "k": 27,
+    "n": 52,
+    "est": 0.5192307692307693,
+    "lo": 0.3868568266984257,
+    "hi": 0.6489588564887107
+   },
+   "expectMet": {
+    "k": 25,
+    "n": 29,
+    "est": 0.8620689655172413,
+    "lo": 0.6944100612340133,
+    "hi": 0.9450256007414052
+   },
+   "coordAccuracy": {
+    "k": 46,
+    "n": 49,
+    "est": 0.9387755102040817,
+    "lo": 0.8347951205456138,
+    "hi": 0.9789598534908898
+   },
+   "latency": {
+    "p50": {
+     "est": 7648,
+     "lo": 5897,
+     "hi": 11622
+    },
+    "p90": 30767,
+    "p99": 40560,
+    "mean": 13048.098039215687,
+    "withinBudget": {
+     "k": 35,
+     "n": 51,
+     "est": 0.6862745098039216,
+     "lo": 0.5497300035856311,
+     "hi": 0.7967232160693271
+    },
+    "samples": [
+     43251,
+     30275,
+     7648,
+     33696,
+     3786,
+     19724,
+     30767,
+     6259,
+     31758,
+     24484,
+     4055,
+     2828,
+     11922,
+     15557,
+     5698,
+     7767,
+     5078,
+     37869,
+     5257,
+     5648,
+     9327,
+     12977,
+     17658,
+     10177,
+     9593,
+     17577,
+     6944,
+     5735,
+     5644,
+     6247,
+     3412,
+     6572,
+     9731,
+     3687,
+     4704,
+     4860,
+     27063,
+     3666,
+     19794,
+     5897,
+     5790,
+     24716,
+     11622,
+     7163,
+     22650,
+     5328,
+     10746,
+     7643,
+     5214,
+     3952,
+     36037
+    ]
+   },
+   "tokens": {
+    "prompt": 10413.196078431372,
+    "output": 139.6078431372549,
+    "thinking": 0
+   },
+   "calibrationAuc": 0.5625,
+   "meanConfidence": 0.8348979591836739,
+   "distinctTagsPerSession": 2.888888888888889,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 6,
+    "ok": 40,
+    "rules": 3
+   },
+   "outcomes": {
+    "delivered": 27,
+    "slow": 13,
+    "verify": 9,
+    "declined": 2,
+    "schema": 0,
+    "error": 1
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: # coins at x=#..# lie flat on the floor (row #); in a coin level put coins on th",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "question-blocks"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # higher; the kn",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "coin-ladder-by-wall"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "call: timed out",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the drawing so far jumps at most #, so keep gaps to # or l",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "gaps": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "platforms": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "coins": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "maze": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "patrol": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "enemies": {
+     "k": 3,
+     "n": 3,
+     "est": 1,
+     "lo": 0.43850296436068037,
+     "hi": 1
+    },
+    "misc": {
+     "k": 6,
+     "n": 13,
+     "est": 0.46153846153846156,
+     "lo": 0.23206067674961361,
+     "hi": 0.7085620444143711
+    }
+   },
+   "thinkingApplied": "0",
+   "thinkingRequested": "0",
+   "thinkingMismatch": false,
+   "wallMs": 293999
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@1024",
+   "label": "gemini-3.7-flash · think 1024",
+   "provider": "gemini",
+   "model": "gemini-3.7-flash",
+   "thinking": "1024",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 17,
+    "n": 52,
+    "est": 0.3269230769230769,
+    "lo": 0.2152207438442416,
+    "hi": 0.46243810747153113
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 49,
+    "n": 52,
+    "est": 0.9423076923076923,
+    "lo": 0.8435748852621204,
+    "hi": 0.980185828042016
+   },
+   "playFirstTry": {
+    "k": 38,
+    "n": 49,
+    "est": 0.7755102040816326,
+    "lo": 0.6412121264859051,
+    "hi": 0.8697502990718994
+   },
+   "playAfterSendBack": {
+    "k": 41,
+    "n": 49,
+    "est": 0.8367346938775511,
+    "lo": 0.7096366145094091,
+    "hi": 0.9148730167279078
+   },
+   "delivered": {
+    "k": 27,
+    "n": 52,
+    "est": 0.5192307692307693,
+    "lo": 0.3868568266984257,
+    "hi": 0.6489588564887107
+   },
+   "expectMet": {
+    "k": 26,
+    "n": 30,
+    "est": 0.8666666666666667,
+    "lo": 0.7031867316460598,
+    "hi": 0.9469034455288754
+   },
+   "coordAccuracy": {
+    "k": 47,
+    "n": 49,
+    "est": 0.9591836734693877,
+    "lo": 0.8628696758610322,
+    "hi": 0.9887343667353087
+   },
+   "latency": {
+    "p50": {
+     "est": 9314,
+     "lo": 7985,
+     "hi": 11726.5
+    },
+    "p90": 26188.999999999996,
+    "p99": 49058.810000000034,
+    "mean": 13288.134615384615,
+    "withinBudget": {
+     "k": 35,
+     "n": 52,
+     "est": 0.6730769230769231,
+     "lo": 0.5375618925284689,
+     "hi": 0.7847792561557585
+    },
+    "samples": [
+     40695,
+     9073,
+     3737,
+     16252,
+     3292,
+     26393,
+     26693,
+     11375,
+     18954,
+     12566,
+     16422,
+     10209,
+     6902,
+     9179,
+     10887,
+     2740,
+     11507,
+     24353,
+     37597,
+     17681,
+     4775,
+     3166,
+     9135,
+     6237,
+     8905,
+     57764,
+     24079,
+     23013,
+     5308,
+     9651,
+     8704,
+     2687,
+     9449,
+     2699,
+     3981,
+     7985,
+     10205,
+     13687,
+     7932,
+     8107,
+     3143,
+     23971,
+     27527,
+     21871,
+     5235,
+     7671,
+     16474,
+     5150,
+     19905,
+     4933,
+     5306,
+     5821
+    ]
+   },
+   "tokens": {
+    "prompt": 10412.75,
+    "output": 123,
+    "thinking": 164.73076923076923
+   },
+   "calibrationAuc": 0.6160287081339713,
+   "meanConfidence": 0.8324489795918373,
+   "distinctTagsPerSession": 2.7777777777777777,
+   "varietyViolations": 2,
+   "stages": {
+    "measure": 7,
+    "ok": 38,
+    "rules": 3,
+    "agent": 1
+   },
+   "outcomes": {
+    "delivered": 27,
+    "slow": 11,
+    "verify": 11,
+    "declined": 3,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 4,
+     "share": 0.07692307692307693,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the drawing so far jumps at most #, so keep gap",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "question-blocks"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # higher; the kn",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "coin-ladder-by-wall"
+    },
+    {
+     "key": "agent: the fix does not get the knight past (x,y): it still cannot reach column # (the ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the drawing so far jumps at most #, so keep gaps to # or l",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "gaps": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "platforms": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "coins": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "maze": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "patrol": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "enemies": {
+     "k": 3,
+     "n": 3,
+     "est": 1,
+     "lo": 0.43850296436068037,
+     "hi": 1
+    },
+    "misc": {
+     "k": 7,
+     "n": 13,
+     "est": 0.5384615384615384,
+     "lo": 0.29143795558562896,
+     "hi": 0.7679393232503864
+    }
+   },
+   "thinkingApplied": "1024",
+   "thinkingRequested": "1024",
+   "thinkingMismatch": false,
+   "wallMs": 287080
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@4096",
+   "label": "gemini-3.7-flash · think 4096",
+   "provider": "gemini",
+   "model": "gemini-3.7-flash",
+   "thinking": "4096",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 8,
+    "n": 52,
+    "est": 0.15384615384615385,
+    "lo": 0.08007684975817665,
+    "hi": 0.27524085287336875
+   },
+   "timeoutRate": {
+    "k": 46,
+    "n": 52,
+    "est": 0.8846153846153846,
+    "lo": 0.7702833554583202,
+    "hi": 0.946030308284407
+   },
+   "schemaOk": {
+    "k": 44,
+    "n": 44,
+    "est": 1,
+    "lo": 0.9197043950765086,
+    "hi": 0.9999999999999999
+   },
+   "actRate": {
+    "k": 40,
+    "n": 44,
+    "est": 0.9090909090909091,
+    "lo": 0.7884076071311003,
+    "hi": 0.9640778070224066
+   },
+   "playFirstTry": {
+    "k": 32,
+    "n": 40,
+    "est": 0.8,
+    "lo": 0.6524269352437855,
+    "hi": 0.8950001032811363
+   },
+   "playAfterSendBack": {
+    "k": 33,
+    "n": 40,
+    "est": 0.825,
+    "lo": 0.6805000953869541,
+    "hi": 0.9125458630150444
+   },
+   "delivered": {
+    "k": 5,
+    "n": 52,
+    "est": 0.09615384615384616,
+    "lo": 0.041774350788203046,
+    "hi": 0.2060963022819332
+   },
+   "expectMet": {
+    "k": 23,
+    "n": 27,
+    "est": 0.8518518518518519,
+    "lo": 0.6752131440996219,
+    "hi": 0.940840722649291
+   },
+   "coordAccuracy": {
+    "k": 38,
+    "n": 40,
+    "est": 0.95,
+    "lo": 0.8349612250489412,
+    "hi": 0.9861793327384413
+   },
+   "latency": {
+    "p50": {
+     "est": 27440,
+     "lo": 22140.725000000002,
+     "hi": 34405
+    },
+    "p90": 49535.3,
+    "p99": 59401.49,
+    "mean": 29661.272727272728,
+    "withinBudget": {
+     "k": 6,
+     "n": 44,
+     "est": 0.13636363636363635,
+     "lo": 0.0640295446017158,
+     "hi": 0.26709453170627784
+    },
+    "samples": [
+     22988,
+     13594,
+     36632,
+     37545,
+     20060,
+     16477,
+     53799,
+     26539,
+     28341,
+     46122,
+     9490,
+     23890,
+     17154,
+     54171,
+     50150,
+     23548,
+     18268,
+     59027,
+     28638,
+     33838,
+     29061,
+     42802,
+     35808,
+     31279,
+     21392,
+     59684,
+     34405,
+     32572,
+     43976,
+     5017,
+     10658,
+     24202,
+     18750,
+     43422,
+     22091,
+     48101,
+     22226,
+     11292,
+     14311,
+     36455,
+     22058,
+     17690,
+     18947,
+     38626
+    ]
+   },
+   "tokens": {
+    "prompt": 10413.75,
+    "output": 138.52272727272728,
+    "thinking": 2505.1136363636365
+   },
+   "calibrationAuc": 0.587890625,
+   "meanConfidence": 0.8512500000000005,
+   "distinctTagsPerSession": 2.3333333333333335,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 5,
+    "ok": 32,
+    "rules": 2,
+    "agent": 1
+   },
+   "outcomes": {
+    "delivered": 5,
+    "slow": 27,
+    "verify": 8,
+    "declined": 4,
+    "schema": 0,
+    "error": 8
+   },
+   "failures": [
+    {
+     "key": "call: timed out",
+     "n": 8,
+     "share": 0.15384615384615385,
+     "example": "stairs-solid-hill"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 4,
+     "share": 0.07692307692307693,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "agent: the fix does not get the knight past (x,y): it still cannot reach column # (the ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 1,
+     "n": 7,
+     "est": 0.14285714285714285,
+     "lo": 0.025679624057823897,
+     "hi": 0.5131278321392249
+    },
+    "gaps": {
+     "k": 1,
+     "n": 7,
+     "est": 0.14285714285714285,
+     "lo": 0.025679624057823897,
+     "hi": 0.5131278321392249
+    },
+    "platforms": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "coins": {
+     "k": 0,
+     "n": 7,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.35433043867586833
+    },
+    "maze": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "patrol": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "enemies": {
+     "k": 0,
+     "n": 3,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.5614970356393196
+    },
+    "misc": {
+     "k": 3,
+     "n": 13,
+     "est": 0.23076923076923078,
+     "lo": 0.08179528654269594,
+     "hi": 0.5025637616051964
+    }
+   },
+   "thinkingApplied": "4096",
+   "thinkingRequested": "4096",
+   "thinkingMismatch": false,
+   "wallMs": 750761
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@off",
+   "label": "gemini-3.8-flash · think off",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "thinking": "off",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 9,
+    "n": 52,
+    "est": 0.17307692307692307,
+    "lo": 0.09382474345965262,
+    "hi": 0.2973086423590291
+   },
+   "timeoutRate": {
+    "k": 17,
+    "n": 52,
+    "est": 0.3269230769230769,
+    "lo": 0.2152207438442416,
+    "hi": 0.46243810747153113
+   },
+   "schemaOk": {
+    "k": 43,
+    "n": 43,
+    "est": 1,
+    "lo": 0.9179901955865446,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 41,
+    "n": 43,
+    "est": 0.9534883720930233,
+    "lo": 0.8454450187663708,
+    "hi": 0.9871507400214253
+   },
+   "playFirstTry": {
+    "k": 34,
+    "n": 41,
+    "est": 0.8292682926829268,
+    "lo": 0.6873738747186828,
+    "hi": 0.9147474806875768
+   },
+   "playAfterSendBack": {
+    "k": 37,
+    "n": 41,
+    "est": 0.9024390243902439,
+    "lo": 0.7745231856818329,
+    "hi": 0.9614029153702623
+   },
+   "delivered": {
+    "k": 26,
+    "n": 52,
+    "est": 0.5,
+    "lo": 0.36885862863453955,
+    "hi": 0.6311413713654604
+   },
+   "expectMet": {
+    "k": 20,
+    "n": 23,
+    "est": 0.8695652173913043,
+    "lo": 0.6787251755146014,
+    "hi": 0.9546234094181704
+   },
+   "coordAccuracy": {
+    "k": 41,
+    "n": 41,
+    "est": 1,
+    "lo": 0.9143324285798755,
+    "hi": 1
+   },
+   "latency": {
+    "p50": {
+     "est": 4664,
+     "lo": 3506,
+     "hi": 5701
+    },
+    "p90": 46394.20000000001,
+    "p99": 54611.37999999999,
+    "mean": 12743.720930232557,
+    "withinBudget": {
+     "k": 35,
+     "n": 43,
+     "est": 0.813953488372093,
+     "lo": 0.6738299621842189,
+     "hi": 0.9025824862073323
+    },
+    "samples": [
+     6360,
+     4890,
+     2358,
+     51792,
+     5701,
+     46976,
+     4941,
+     51499,
+     4664,
+     3141,
+     3928,
+     9795,
+     8035,
+     3456,
+     5250,
+     14690,
+     3506,
+     4751,
+     3892,
+     4100,
+     2427,
+     3384,
+     2775,
+     2196,
+     1635,
+     2583,
+     41681,
+     3369,
+     4491,
+     3555,
+     9423,
+     47875,
+     4688,
+     10923,
+     44067,
+     56653,
+     2797,
+     34908,
+     2022,
+     2622,
+     2760,
+     14403,
+     3018
+    ]
+   },
+   "tokens": {
+    "prompt": 10410.581395348838,
+    "output": 138.37209302325581,
+    "thinking": 0
+   },
+   "calibrationAuc": 0.47058823529411764,
+   "meanConfidence": 0.8502439024390247,
+   "distinctTagsPerSession": 2.7777777777777777,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 4,
+    "ok": 34,
+    "rules": 3
+   },
+   "outcomes": {
+    "delivered": 26,
+    "slow": 8,
+    "verify": 7,
+    "declined": 2,
+    "schema": 0,
+    "error": 9
+   },
+   "failures": [
+    {
+     "key": "call: timed out",
+     "n": 9,
+     "share": 0.17307692307692307,
+     "example": "gap-run-3"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # higher; the kn",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "coin-ladder-by-wall"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the drawing so far jumps at most #, so keep gaps to # or l",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "gaps": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "platforms": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "coins": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "maze": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "patrol": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "enemies": {
+     "k": 1,
+     "n": 3,
+     "est": 0.3333333333333333,
+     "lo": 0.06149194402093078,
+     "hi": 0.7923404011921757
+    },
+    "misc": {
+     "k": 5,
+     "n": 13,
+     "est": 0.38461538461538464,
+     "lo": 0.17709707685632237,
+     "hi": 0.6447710866356315
+    }
+   },
+   "thinkingApplied": "0",
+   "thinkingRequested": "0",
+   "thinkingMismatch": false,
+   "wallMs": 480322
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@1024",
+   "label": "gemini-3.8-flash · think 1024",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "thinking": "1024",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 4,
+    "n": 52,
+    "est": 0.07692307692307693,
+    "lo": 0.030319344974210377,
+    "hi": 0.18173562490878953
+   },
+   "timeoutRate": {
+    "k": 23,
+    "n": 52,
+    "est": 0.4423076923076923,
+    "lo": 0.3159505672941524,
+    "hi": 0.5766023831444385
+   },
+   "schemaOk": {
+    "k": 48,
+    "n": 48,
+    "est": 1,
+    "lo": 0.9258998692515198,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 44,
+    "n": 48,
+    "est": 0.9166666666666666,
+    "lo": 0.8044669809657894,
+    "hi": 0.967116243410477
+   },
+   "playFirstTry": {
+    "k": 34,
+    "n": 44,
+    "est": 0.7727272727272727,
+    "lo": 0.6300764181310986,
+    "hi": 0.8715805246379061
+   },
+   "playAfterSendBack": {
+    "k": 36,
+    "n": 44,
+    "est": 0.8181818181818182,
+    "lo": 0.6803944899010419,
+    "hi": 0.9048719433294636
+   },
+   "delivered": {
+    "k": 25,
+    "n": 52,
+    "est": 0.4807692307692308,
+    "lo": 0.3510411435112893,
+    "hi": 0.6131431733015742
+   },
+   "expectMet": {
+    "k": 23,
+    "n": 28,
+    "est": 0.8214285714285714,
+    "lo": 0.6440857505322257,
+    "hi": 0.9212149810424002
+   },
+   "coordAccuracy": {
+    "k": 43,
+    "n": 44,
+    "est": 0.9772727272727273,
+    "lo": 0.8819229018613075,
+    "hi": 0.9959767479844506
+   },
+   "latency": {
+    "p50": {
+     "est": 11775.5,
+     "lo": 6652,
+     "hi": 19928
+    },
+    "p90": 44147.200000000004,
+    "p99": 53793.21000000001,
+    "mean": 17873.375,
+    "withinBudget": {
+     "k": 29,
+     "n": 48,
+     "est": 0.6041666666666666,
+     "lo": 0.4631040838356026,
+     "hi": 0.729791722258464
+    },
+    "samples": [
+     23142,
+     3204,
+     5199,
+     56781,
+     4828,
+     25090,
+     4216,
+     26337,
+     4547,
+     18709,
+     4845,
+     14261,
+     28704,
+     23786,
+     6654,
+     14920,
+     12314,
+     28365,
+     7725,
+     12282,
+     6445,
+     5754,
+     34231,
+     29694,
+     29906,
+     7111,
+     11962,
+     43510,
+     2774,
+     2612,
+     3109,
+     6652,
+     11589,
+     49094,
+     7064,
+     44402,
+     3649,
+     3756,
+     40254,
+     50424,
+     5238,
+     44038,
+     19928,
+     4067,
+     3893,
+     6403,
+     8844,
+     45610
+    ]
+   },
+   "tokens": {
+    "prompt": 10415.020833333334,
+    "output": 131.83333333333334,
+    "thinking": 162.4375
+   },
+   "calibrationAuc": 0.5367647058823529,
+   "meanConfidence": 0.8393181818181823,
+   "distinctTagsPerSession": 2.4444444444444446,
+   "varietyViolations": 3,
+   "stages": {
+    "measure": 7,
+    "ok": 34,
+    "rules": 2,
+    "agent": 1
+   },
+   "outcomes": {
+    "delivered": 25,
+    "slow": 9,
+    "verify": 10,
+    "declined": 4,
+    "schema": 0,
+    "error": 4
+   },
+   "failures": [
+    {
+     "key": "call: timed out",
+     "n": 4,
+     "share": 0.07692307692307693,
+     "example": "gap-run-3"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 3,
+     "share": 0.057692307692307696,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the drawing so far jumps at most #, so keep gap",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "question-blocks"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "agent: the fix does not get the knight past (x,y): it still cannot reach column # (the ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the drawing so far jumps at most #, so keep gaps to # or l",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "gaps": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "platforms": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "coins": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "maze": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "patrol": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 5,
+     "n": 13,
+     "est": 0.38461538461538464,
+     "lo": 0.17709707685632237,
+     "hi": 0.6447710866356315
+    }
+   },
+   "thinkingApplied": "1024",
+   "thinkingRequested": "1024",
+   "thinkingMismatch": false,
+   "wallMs": 527428
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@4096",
+   "label": "gemini-3.8-flash · think 4096",
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "thinking": "4096",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 18,
+    "n": 52,
+    "est": 0.34615384615384615,
+    "lo": 0.23151007589374012,
+    "hi": 0.48196445860916887
+   },
+   "timeoutRate": {
+    "k": 44,
+    "n": 52,
+    "est": 0.8461538461538461,
+    "lo": 0.7247591471266313,
+    "hi": 0.9199231502418233
+   },
+   "schemaOk": {
+    "k": 34,
+    "n": 34,
+    "est": 1,
+    "lo": 0.8984854444077807,
+    "hi": 0.9999999999999999
+   },
+   "actRate": {
+    "k": 31,
+    "n": 34,
+    "est": 0.9117647058823529,
+    "lo": 0.7703951329493969,
+    "hi": 0.969534056562893
+   },
+   "playFirstTry": {
+    "k": 27,
+    "n": 31,
+    "est": 0.8709677419354839,
+    "lo": 0.7114759359315365,
+    "hi": 0.948657156610898
+   },
+   "playAfterSendBack": {
+    "k": 27,
+    "n": 31,
+    "est": 0.8709677419354839,
+    "lo": 0.7114759359315365,
+    "hi": 0.948657156610898
+   },
+   "delivered": {
+    "k": 7,
+    "n": 52,
+    "est": 0.1346153846153846,
+    "lo": 0.06676881669032911,
+    "hi": 0.25273320275407984
+   },
+   "expectMet": {
+    "k": 16,
+    "n": 19,
+    "est": 0.8421052631578947,
+    "lo": 0.6243452453548595,
+    "hi": 0.9447952840464915
+   },
+   "coordAccuracy": {
+    "k": 29,
+    "n": 31,
+    "est": 0.9354838709677419,
+    "lo": 0.7928136311278255,
+    "hi": 0.9821252166393801
+   },
+   "latency": {
+    "p50": {
+     "est": 20664,
+     "lo": 16266,
+     "hi": 28199
+    },
+    "p90": 49166.1,
+    "p99": 59096.51,
+    "mean": 26383.058823529413,
+    "withinBudget": {
+     "k": 8,
+     "n": 34,
+     "est": 0.23529411764705882,
+     "lo": 0.12436985469356415,
+     "hi": 0.3999613806199636
+    },
+    "samples": [
+     18625,
+     39973,
+     37216,
+     58324,
+     11983,
+     47374,
+     10522,
+     23786,
+     28676,
+     45282,
+     12854,
+     20731,
+     32187,
+     10266,
+     25990,
+     23717,
+     59477,
+     16266,
+     20597,
+     19263,
+     54557,
+     14116,
+     16157,
+     49542,
+     18851,
+     18043,
+     7468,
+     30408,
+     9418,
+     13813,
+     15180,
+     48289,
+     22002,
+     16071
+    ]
+   },
+   "tokens": {
+    "prompt": 10406.676470588236,
+    "output": 152.47058823529412,
+    "thinking": 1978.8235294117646
+   },
+   "calibrationAuc": 0.7592592592592593,
+   "meanConfidence": 0.8445161290322581,
+   "distinctTagsPerSession": 2.111111111111111,
+   "varietyViolations": 1,
+   "stages": {
+    "ok": 27,
+    "measure": 2,
+    "rules": 2
+   },
+   "outcomes": {
+    "delivered": 7,
+    "slow": 20,
+    "verify": 4,
+    "declined": 3,
+    "schema": 0,
+    "error": 18
+   },
+   "failures": [
+    {
+     "key": "call: timed out",
+     "n": 18,
+     "share": 0.34615384615384615,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the drawing so far jumps at most #, so keep gap",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "question-blocks"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "vertical-tower"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 0,
+     "n": 7,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.35433043867586833
+    },
+    "gaps": {
+     "k": 2,
+     "n": 7,
+     "est": 0.2857142857142857,
+     "lo": 0.08221892324928332,
+     "hi": 0.6410655504689458
+    },
+    "platforms": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "coins": {
+     "k": 0,
+     "n": 7,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.35433043867586833
+    },
+    "maze": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "patrol": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "enemies": {
+     "k": 0,
+     "n": 3,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.5614970356393196
+    },
+    "misc": {
+     "k": 4,
+     "n": 13,
+     "est": 0.3076923076923077,
+     "lo": 0.12680703567070326,
+     "hi": 0.5763065701492199
+    }
+   },
+   "thinkingApplied": "4096",
+   "thinkingRequested": "4096",
+   "thinkingMismatch": false,
+   "wallMs": 506950
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@off",
+   "label": "gemini-2.5-flash · think off",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "thinking": "off",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 51,
+    "n": 52,
+    "est": 0.9807692307692307,
+    "lo": 0.898794887711724,
+    "hi": 0.996597191966685
+   },
+   "playFirstTry": {
+    "k": 37,
+    "n": 51,
+    "est": 0.7254901960784313,
+    "lo": 0.590533491271036,
+    "hi": 0.8288572483112817
+   },
+   "playAfterSendBack": {
+    "k": 41,
+    "n": 51,
+    "est": 0.803921568627451,
+    "lo": 0.675419204056566,
+    "hi": 0.8898465753804711
+   },
+   "delivered": {
+    "k": 37,
+    "n": 52,
+    "est": 0.7115384615384616,
+    "lo": 0.577272118527055,
+    "hi": 0.8167003965314451
+   },
+   "expectMet": {
+    "k": 23,
+    "n": 30,
+    "est": 0.7666666666666667,
+    "lo": 0.5907167369328042,
+    "hi": 0.8820761191944214
+   },
+   "coordAccuracy": {
+    "k": 44,
+    "n": 51,
+    "est": 0.8627450980392157,
+    "lo": 0.7427830763077481,
+    "hi": 0.9318889830203283
+   },
+   "latency": {
+    "p50": {
+     "est": 1262.5,
+     "lo": 1126,
+     "hi": 1581
+    },
+    "p90": 3442.499999999999,
+    "p99": 6710.150000000011,
+    "mean": 1790.8076923076924,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     2727,
+     2509,
+     2772,
+     2172,
+     1718,
+     1396,
+     1642,
+     1581,
+     1661,
+     1290,
+     1130,
+     1039,
+     1129,
+     1440,
+     1114,
+     1940,
+     1030,
+     2421,
+     1934,
+     936,
+     2517,
+     1094,
+     1195,
+     1677,
+     1108,
+     9380,
+     1171,
+     1065,
+     1071,
+     1160,
+     1045,
+     870,
+     992,
+     1381,
+     1104,
+     1745,
+     1043,
+     871,
+     1123,
+     1078,
+     975,
+     1139,
+     1107,
+     1265,
+     1260,
+     1374,
+     1087,
+     4145,
+     3704,
+     3703,
+     3575,
+     3517
+    ]
+   },
+   "tokens": {
+    "prompt": 10412.75,
+    "output": 163.6346153846154,
+    "thinking": 0
+   },
+   "calibrationAuc": 0.6332046332046332,
+   "meanConfidence": 0.8164705882352938,
+   "distinctTagsPerSession": 2.5555555555555554,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 6,
+    "ok": 37,
+    "shape": 3,
+    "rules": 5
+   },
+   "outcomes": {
+    "delivered": 37,
+    "slow": 0,
+    "verify": 14,
+    "declined": 1,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 3,
+     "share": 0.057692307692307696,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # higher; the kn",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "coin-ladder-by-wall"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a tile; a finish only adds to empty cells (use kind \"fi",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-down"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a coin",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "coin-arc-partial"
+    },
+    {
+     "key": "shape: nothing new: every add restates a tile already in the level",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "risky-coins-over-pits"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the knight clears # with a #-tile run-up (# with a full ru",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-pit-mid-level"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the knight clears # with a full run-up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "gaps": {
+     "k": 7,
+     "n": 7,
+     "est": 1,
+     "lo": 0.6456695613241317,
+     "hi": 1
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "maze": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "patrol": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "enemies": {
+     "k": 3,
+     "n": 3,
+     "est": 1,
+     "lo": 0.43850296436068037,
+     "hi": 1
+    },
+    "misc": {
+     "k": 11,
+     "n": 13,
+     "est": 0.8461538461538461,
+     "lo": 0.5776536874893673,
+     "hi": 0.9567418220347709
+    }
+   },
+   "thinkingApplied": "0",
+   "thinkingRequested": "0",
+   "thinkingMismatch": false,
+   "wallMs": 32279
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@1024",
+   "label": "gemini-2.5-flash · think 1024",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "thinking": "1024",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 50,
+    "n": 52,
+    "est": 0.9615384615384616,
+    "lo": 0.8701881073969999,
+    "hi": 0.9893882890942729
+   },
+   "playFirstTry": {
+    "k": 36,
+    "n": 50,
+    "est": 0.72,
+    "lo": 0.5833487619095525,
+    "hi": 0.8252582940118571
+   },
+   "playAfterSendBack": {
+    "k": 40,
+    "n": 50,
+    "est": 0.8,
+    "lo": 0.6696289395351799,
+    "hi": 0.8875625003576518
+   },
+   "delivered": {
+    "k": 36,
+    "n": 52,
+    "est": 0.6923076923076923,
+    "lo": 0.5573041106535797,
+    "hi": 0.8008527212177841
+   },
+   "expectMet": {
+    "k": 22,
+    "n": 30,
+    "est": 0.7333333333333333,
+    "lo": 0.5555203815871325,
+    "hi": 0.8581733675241899
+   },
+   "coordAccuracy": {
+    "k": 40,
+    "n": 50,
+    "est": 0.8,
+    "lo": 0.6696289395351799,
+    "hi": 0.8875625003576518
+   },
+   "latency": {
+    "p50": {
+     "est": 4862,
+     "lo": 4729,
+     "hi": 5059
+    },
+    "p90": 6286.9,
+    "p99": 9114.04,
+    "mean": 5180.865384615385,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     8384,
+     8724,
+     9520,
+     5129,
+     5042,
+     5088,
+     4526,
+     4309,
+     5042,
+     5100,
+     4626,
+     3836,
+     5153,
+     4779,
+     3676,
+     5059,
+     4354,
+     5452,
+     5636,
+     5651,
+     7406,
+     4426,
+     5248,
+     4812,
+     4397,
+     4747,
+     4844,
+     4656,
+     4326,
+     4711,
+     4451,
+     4983,
+     5264,
+     4605,
+     7278,
+     5394,
+     5062,
+     4701,
+     4880,
+     4731,
+     4049,
+     6250,
+     4267,
+     5033,
+     4800,
+     4997,
+     5059,
+     4820,
+     4665,
+     4546,
+     6291,
+     4620
+    ]
+   },
+   "tokens": {
+    "prompt": 10412.75,
+    "output": 170.59615384615384,
+    "thinking": 790.75
+   },
+   "calibrationAuc": 0.6805555555555556,
+   "meanConfidence": 0.8177999999999997,
+   "distinctTagsPerSession": 3.111111111111111,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 8,
+    "shape": 4,
+    "ok": 36,
+    "rules": 2
+   },
+   "outcomes": {
+    "delivered": 36,
+    "slow": 0,
+    "verify": 14,
+    "declined": 2,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the drawing so far jumps at most #, so keep gaps to # or l",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-1wide"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a tile; a finish only adds to empty cells (use kind \"fi",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-down"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a coin",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "coin-arc-partial"
+    },
+    {
+     "key": "measure: # coins at x=#..# lie flat on the floor (row #); in a coin level put coins on th",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "coins-flat-on-floor"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "shape: cell (x,y) is already empty; remove only cells that hold something",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the knight clears # with a #-tile run-up (# with a full ru",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-pit-mid-level"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a tile; a extend only adds to empty cells (use kind \"fi",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "enemy-gate"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the knight clears # with a full run-up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "gaps": {
+     "k": 7,
+     "n": 7,
+     "est": 1,
+     "lo": 0.6456695613241317,
+     "hi": 1
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "maze": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "patrol": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 10,
+     "n": 13,
+     "est": 0.7692307692307693,
+     "lo": 0.49743623839480355,
+     "hi": 0.918204713457304
+    }
+   },
+   "thinkingApplied": "1024",
+   "thinkingRequested": "1024",
+   "thinkingMismatch": false,
+   "wallMs": 127490
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@4096",
+   "label": "gemini-2.5-flash · think 4096",
+   "provider": "gemini",
+   "model": "gemini-2.5-flash",
+   "thinking": "4096",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 15,
+    "n": 52,
+    "est": 0.28846153846153844,
+    "lo": 0.18329960346855492,
+    "hi": 0.42272788147294504
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 50,
+    "n": 52,
+    "est": 0.9615384615384616,
+    "lo": 0.8701881073969999,
+    "hi": 0.9893882890942729
+   },
+   "playFirstTry": {
+    "k": 42,
+    "n": 50,
+    "est": 0.84,
+    "lo": 0.7148578382325514,
+    "hi": 0.916625793645991
+   },
+   "playAfterSendBack": {
+    "k": 42,
+    "n": 50,
+    "est": 0.84,
+    "lo": 0.7148578382325514,
+    "hi": 0.916625793645991
+   },
+   "delivered": {
+    "k": 31,
+    "n": 52,
+    "est": 0.5961538461538461,
+    "lo": 0.4606757538024148,
+    "hi": 0.7184026621332669
+   },
+   "expectMet": {
+    "k": 22,
+    "n": 30,
+    "est": 0.7333333333333333,
+    "lo": 0.5555203815871325,
+    "hi": 0.8581733675241899
+   },
+   "coordAccuracy": {
+    "k": 44,
+    "n": 50,
+    "est": 0.88,
+    "lo": 0.7619518250454469,
+    "hi": 0.9438239988188064
+   },
+   "latency": {
+    "p50": {
+     "est": 10240.5,
+     "lo": 9194,
+     "hi": 12723
+    },
+    "p90": 19954.6,
+    "p99": 22236.830000000005,
+    "mean": 11928.192307692309,
+    "withinBudget": {
+     "k": 37,
+     "n": 52,
+     "est": 0.7115384615384616,
+     "lo": 0.577272118527055,
+     "hi": 0.8167003965314451
+    },
+    "samples": [
+     15200,
+     7565,
+     19825,
+     9391,
+     10243,
+     23852,
+     7933,
+     9791,
+     9062,
+     9354,
+     13260,
+     6413,
+     11373,
+     8932,
+     10803,
+     20495,
+     12723,
+     19770,
+     17259,
+     9326,
+     20685,
+     17925,
+     8824,
+     5317,
+     18720,
+     6681,
+     15198,
+     6454,
+     10238,
+     14253,
+     14945,
+     17046,
+     7552,
+     10205,
+     16600,
+     20484,
+     4647,
+     11758,
+     6948,
+     12606,
+     6180,
+     6304,
+     8582,
+     12760,
+     10064,
+     7681,
+     6313,
+     10277,
+     20330,
+     4981,
+     19969,
+     7169
+    ]
+   },
+   "tokens": {
+    "prompt": 10412.75,
+    "output": 145.98076923076923,
+    "thinking": 2336.403846153846
+   },
+   "calibrationAuc": 0.4880952380952381,
+   "meanConfidence": 0.8243999999999997,
+   "distinctTagsPerSession": 2.6666666666666665,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 4,
+    "ok": 42,
+    "shape": 1,
+    "rules": 3
+   },
+   "outcomes": {
+    "delivered": 31,
+    "slow": 11,
+    "verify": 8,
+    "declined": 2,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "shape: nothing new: every add restates a tile already in the level",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-solid-hill"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # higher; the kn",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "coins": {
+     "k": 2,
+     "n": 7,
+     "est": 0.2857142857142857,
+     "lo": 0.08221892324928332,
+     "hi": 0.6410655504689458
+    },
+    "maze": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "patrol": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "enemies": {
+     "k": 1,
+     "n": 3,
+     "est": 0.3333333333333333,
+     "lo": 0.06149194402093078,
+     "hi": 0.7923404011921757
+    },
+    "misc": {
+     "k": 12,
+     "n": 13,
+     "est": 0.9230769230769231,
+     "lo": 0.666860488286395,
+     "hi": 0.986289578909774
+    }
+   },
+   "thinkingApplied": "4096",
+   "thinkingRequested": "4096",
+   "thinkingMismatch": false,
+   "wallMs": 206718
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@off",
+   "label": "glm-5.3-flash (bayleaf) · think off",
+   "provider": "bayleaf",
+   "model": "openrouter:z-ai/glm-5.3-flash",
+   "thinking": "off",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 1,
+    "n": 52,
+    "est": 0.019230769230769232,
+    "lo": 0.0034028080333148927,
+    "hi": 0.10120511228827589
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 51,
+    "n": 52,
+    "est": 0.9807692307692307,
+    "lo": 0.898794887711724,
+    "hi": 0.996597191966685
+   },
+   "playFirstTry": {
+    "k": 39,
+    "n": 51,
+    "est": 0.7647058823529411,
+    "lo": 0.6323777472694998,
+    "hi": 0.8599505122401774
+   },
+   "playAfterSendBack": {
+    "k": 42,
+    "n": 51,
+    "est": 0.8235294117647058,
+    "lo": 0.6974585736294797,
+    "hi": 0.904275965771237
+   },
+   "delivered": {
+    "k": 38,
+    "n": 52,
+    "est": 0.7307692307692307,
+    "lo": 0.5974778005522976,
+    "hi": 0.8323103976933388
+   },
+   "expectMet": {
+    "k": 23,
+    "n": 30,
+    "est": 0.7666666666666667,
+    "lo": 0.5907167369328042,
+    "hi": 0.8820761191944214
+   },
+   "coordAccuracy": {
+    "k": 46,
+    "n": 51,
+    "est": 0.9019607843137255,
+    "lo": 0.7902176520934117,
+    "hi": 0.9573919271620244
+   },
+   "latency": {
+    "p50": {
+     "est": 2508.5,
+     "lo": 1876.5625000000007,
+     "hi": 3559
+    },
+    "p90": 6036,
+    "p99": 14501.660000000002,
+    "mean": 3450.076923076923,
+    "withinBudget": {
+     "k": 51,
+     "n": 52,
+     "est": 0.9807692307692307,
+     "lo": 0.898794887711724,
+     "hi": 0.996597191966685
+    },
+    "samples": [
+     6055,
+     5865,
+     6503,
+     2073,
+     2448,
+     5198,
+     2609,
+     1991,
+     2260,
+     2895,
+     3873,
+     3186,
+     4716,
+     2026,
+     1604,
+     1685,
+     1387,
+     3936,
+     4226,
+     2539,
+     4476,
+     4139,
+     9407,
+     1506,
+     4648,
+     3814,
+     1488,
+     927,
+     2433,
+     2478,
+     4009,
+     4941,
+     3304,
+     2845,
+     13897,
+     15131,
+     1364,
+     1027,
+     1208,
+     8889,
+     2593,
+     1313,
+     796,
+     1155,
+     907,
+     1019,
+     1364,
+     5233,
+     1728,
+     1604,
+     1160,
+     1526
+    ]
+   },
+   "tokens": {
+    "prompt": 9743.25,
+    "output": 556.6346153846154,
+    "thinking": 442.61538461538464
+   },
+   "calibrationAuc": 0.5491452991452992,
+   "meanConfidence": 0.812156862745098,
+   "distinctTagsPerSession": 3.3333333333333335,
+   "varietyViolations": 2,
+   "stages": {
+    "measure": 8,
+    "ok": 39,
+    "rules": 3,
+    "agent": 1
+   },
+   "outcomes": {
+    "delivered": 38,
+    "slow": 1,
+    "verify": 12,
+    "declined": 1,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the knight clears # with a #-tile run-up (# with a full ru",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "patrol-pit-high-platform"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the drawing so far jumps at most #, so keep gap",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-floating-over-pit"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # lower; the kni",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the drawing so far jumps at most #, so keep gaps ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "vertical-tower"
+    },
+    {
+     "key": "agent: the fix does not get the knight past (x,y): it still cannot reach column # (the ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the drawing so far jumps at most #, so keep gaps to # or l",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "maze": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "patrol": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 12,
+     "n": 13,
+     "est": 0.9230769230769231,
+     "lo": 0.666860488286395,
+     "hi": 0.986289578909774
+    }
+   },
+   "thinkingApplied": "{\"enabled\":false}",
+   "thinkingRequested": "{\"enabled\":false}",
+   "thinkingMismatch": false,
+   "wallMs": 2263
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "label": "glm-5.3-flash (bayleaf) · think 1024",
+   "provider": "bayleaf",
+   "model": "openrouter:z-ai/glm-5.3-flash",
+   "thinking": "1024",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 1,
+    "n": 52,
+    "est": 0.019230769230769232,
+    "lo": 0.0034028080333148927,
+    "hi": 0.10120511228827589
+   },
+   "timeoutRate": {
+    "k": 4,
+    "n": 52,
+    "est": 0.07692307692307693,
+    "lo": 0.030319344974210377,
+    "hi": 0.18173562490878953
+   },
+   "schemaOk": {
+    "k": 51,
+    "n": 51,
+    "est": 1,
+    "lo": 0.9299533790738349,
+    "hi": 0.9999999999999999
+   },
+   "actRate": {
+    "k": 47,
+    "n": 51,
+    "est": 0.9215686274509803,
+    "lo": 0.8150005357926896,
+    "hi": 0.9690778034264261
+   },
+   "playFirstTry": {
+    "k": 39,
+    "n": 47,
+    "est": 0.8297872340425532,
+    "lo": 0.6986022390928663,
+    "hi": 0.9111363616891925
+   },
+   "playAfterSendBack": {
+    "k": 41,
+    "n": 47,
+    "est": 0.8723404255319149,
+    "lo": 0.748260590902004,
+    "hi": 0.9401539583680624
+   },
+   "delivered": {
+    "k": 37,
+    "n": 52,
+    "est": 0.7115384615384616,
+    "lo": 0.577272118527055,
+    "hi": 0.8167003965314451
+   },
+   "expectMet": {
+    "k": 24,
+    "n": 29,
+    "est": 0.8275862068965517,
+    "lo": 0.6545155995497876,
+    "hi": 0.9240214279517815
+   },
+   "coordAccuracy": {
+    "k": 44,
+    "n": 47,
+    "est": 0.9361702127659575,
+    "lo": 0.828373857036585,
+    "hi": 0.9780546149654928
+   },
+   "latency": {
+    "p50": {
+     "est": 2322,
+     "lo": 1993,
+     "hi": 2824
+    },
+    "p90": 6141,
+    "p99": 20533,
+    "mean": 3730.0588235294117,
+    "withinBudget": {
+     "k": 48,
+     "n": 51,
+     "est": 0.9411764705882353,
+     "lo": 0.8407537384479102,
+     "hi": 0.9797933607348854
+    },
+    "samples": [
+     2254,
+     2405,
+     2438,
+     1715,
+     2415,
+     4004,
+     1552,
+     1900,
+     2036,
+     1502,
+     2960,
+     2790,
+     3954,
+     937,
+     15493,
+     1536,
+     6141,
+     6418,
+     2322,
+     1836,
+     4402,
+     2121,
+     2505,
+     824,
+     17933,
+     1893,
+     1993,
+     2829,
+     2842,
+     1972,
+     23133,
+     1754,
+     4102,
+     4728,
+     4051,
+     3266,
+     2202,
+     2008,
+     5960,
+     1266,
+     2633,
+     2293,
+     1244,
+     1689,
+     1896,
+     1932,
+     5168,
+     1809,
+     1665,
+     8688,
+     2824
+    ]
+   },
+   "tokens": {
+    "prompt": 9743.78431372549,
+    "output": 607.7058823529412,
+    "thinking": 503.6666666666667
+   },
+   "calibrationAuc": 0.46474358974358976,
+   "meanConfidence": 0.8372340425531917,
+   "distinctTagsPerSession": 2.7777777777777777,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 5,
+    "ok": 39,
+    "rules": 2,
+    "shape": 1
+   },
+   "outcomes": {
+    "delivered": 37,
+    "slow": 2,
+    "verify": 8,
+    "declined": 4,
+    "schema": 0,
+    "error": 1
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the drawing so far jumps at most #, so keep gap",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-floating-over-pit"
+    },
+    {
+     "key": "shape: the slime at (x,y) is inside a solid tile; entities go in empty cells",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "risky-coins-over-pits"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "call: timed out",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "maze": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "patrol": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 11,
+     "n": 13,
+     "est": 0.8461538461538461,
+     "lo": 0.5776536874893673,
+     "hi": 0.9567418220347709
+    }
+   },
+   "thinkingApplied": "{\"max_tokens\":1024,\"exclude\":true}",
+   "thinkingRequested": "{\"max_tokens\":1024,\"exclude\":true}",
+   "thinkingMismatch": false,
+   "wallMs": 111671
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@4096",
+   "label": "glm-5.3-flash (bayleaf) · think 4096",
+   "provider": "bayleaf",
+   "model": "openrouter:z-ai/glm-5.3-flash",
+   "thinking": "4096",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 1,
+    "n": 52,
+    "est": 0.019230769230769232,
+    "lo": 0.0034028080333148927,
+    "hi": 0.10120511228827589
+   },
+   "timeoutRate": {
+    "k": 5,
+    "n": 52,
+    "est": 0.09615384615384616,
+    "lo": 0.041774350788203046,
+    "hi": 0.2060963022819332
+   },
+   "schemaOk": {
+    "k": 51,
+    "n": 51,
+    "est": 1,
+    "lo": 0.9299533790738349,
+    "hi": 0.9999999999999999
+   },
+   "actRate": {
+    "k": 47,
+    "n": 51,
+    "est": 0.9215686274509803,
+    "lo": 0.8150005357926896,
+    "hi": 0.9690778034264261
+   },
+   "playFirstTry": {
+    "k": 39,
+    "n": 47,
+    "est": 0.8297872340425532,
+    "lo": 0.6986022390928663,
+    "hi": 0.9111363616891925
+   },
+   "playAfterSendBack": {
+    "k": 42,
+    "n": 47,
+    "est": 0.8936170212765957,
+    "lo": 0.7740573054021261,
+    "hi": 0.9536952181119439
+   },
+   "delivered": {
+    "k": 37,
+    "n": 52,
+    "est": 0.7115384615384616,
+    "lo": 0.577272118527055,
+    "hi": 0.8167003965314451
+   },
+   "expectMet": {
+    "k": 24,
+    "n": 30,
+    "est": 0.8,
+    "lo": 0.6269430343619583,
+    "hi": 0.9049489287811706
+   },
+   "coordAccuracy": {
+    "k": 44,
+    "n": 47,
+    "est": 0.9361702127659575,
+    "lo": 0.828373857036585,
+    "hi": 0.9780546149654928
+   },
+   "latency": {
+    "p50": {
+     "est": 2318,
+     "lo": 1915,
+     "hi": 3036
+    },
+    "p90": 8370,
+    "p99": 28941,
+    "mean": 4443.6274509803925,
+    "withinBudget": {
+     "k": 47,
+     "n": 51,
+     "est": 0.9215686274509803,
+     "lo": 0.8150005357926896,
+     "hi": 0.9690778034264261
+    },
+    "samples": [
+     2128,
+     1342,
+     2101,
+     2587,
+     2726,
+     974,
+     1770,
+     1568,
+     1373,
+     3935,
+     26245,
+     3583,
+     3702,
+     1985,
+     4160,
+     3304,
+     1236,
+     4686,
+     1686,
+     1958,
+     10440,
+     3852,
+     1673,
+     2590,
+     31637,
+     5265,
+     19007,
+     1229,
+     2318,
+     1319,
+     2839,
+     8370,
+     3575,
+     1258,
+     3666,
+     20552,
+     2729,
+     1421,
+     1890,
+     3036,
+     1660,
+     2205,
+     1764,
+     2105,
+     1915,
+     1407,
+     5770,
+     3130,
+     1171,
+     2373,
+     1410
+    ]
+   },
+   "tokens": {
+    "prompt": 9743.588235294117,
+    "output": 722.2745098039215,
+    "thinking": 618.6666666666666
+   },
+   "calibrationAuc": 0.483974358974359,
+   "meanConfidence": 0.8142553191489363,
+   "distinctTagsPerSession": 3,
+   "varietyViolations": 2,
+   "stages": {
+    "measure": 5,
+    "ok": 39,
+    "rules": 2,
+    "agent": 1
+   },
+   "outcomes": {
+    "delivered": 37,
+    "slow": 2,
+    "verify": 8,
+    "declined": 4,
+    "schema": 0,
+    "error": 1
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the drawing so far jumps at most #, so keep gap",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-floating-over-pit"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "agent: the fix does not get the knight past (x,y): it still cannot reach column # (the ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    },
+    {
+     "key": "call: timed out",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "question-field"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "maze": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "patrol": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 10,
+     "n": 13,
+     "est": 0.7692307692307693,
+     "lo": 0.49743623839480355,
+     "hi": 0.918204713457304
+    }
+   },
+   "thinkingApplied": "{\"max_tokens\":4096,\"exclude\":true}",
+   "thinkingRequested": "{\"max_tokens\":4096,\"exclude\":true}",
+   "thinkingMismatch": false,
+   "wallMs": 185474
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "label": "deepseek-v4.1-flash (bayleaf) · think off",
+   "provider": "bayleaf",
+   "model": "openrouter:deepseek/deepseek-v4.1-flash",
+   "thinking": "off",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "playFirstTry": {
+    "k": 39,
+    "n": 52,
+    "est": 0.75,
+    "lo": 0.6179354194587419,
+    "hi": 0.8476684619740309
+   },
+   "playAfterSendBack": {
+    "k": 40,
+    "n": 52,
+    "est": 0.7692307692307693,
+    "lo": 0.6386621733014147,
+    "hi": 0.8627573913184946
+   },
+   "delivered": {
+    "k": 39,
+    "n": 52,
+    "est": 0.75,
+    "lo": 0.6179354194587419,
+    "hi": 0.8476684619740309
+   },
+   "expectMet": {
+    "k": 20,
+    "n": 30,
+    "est": 0.6666666666666666,
+    "lo": 0.4878005150467802,
+    "hi": 0.8076950200327357
+   },
+   "coordAccuracy": {
+    "k": 45,
+    "n": 52,
+    "est": 0.8653846153846154,
+    "lo": 0.7472667972459202,
+    "hi": 0.9332311833096709
+   },
+   "latency": {
+    "p50": {
+     "est": 1052,
+     "lo": 920,
+     "hi": 1215.5
+    },
+    "p90": 2030.1,
+    "p99": 3808.53,
+    "mean": 1257.7115384615386,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     2299,
+     1624,
+     1932,
+     1264,
+     1229,
+     1433,
+     1202,
+     1145,
+     3858,
+     2041,
+     995,
+     1076,
+     1411,
+     1282,
+     762,
+     1413,
+     1083,
+     3294,
+     1126,
+     865,
+     2445,
+     1008,
+     503,
+     905,
+     746,
+     920,
+     1054,
+     860,
+     848,
+     1050,
+     848,
+     730,
+     1270,
+     881,
+     1793,
+     925,
+     696,
+     1241,
+     1431,
+     665,
+     461,
+     1005,
+     1077,
+     781,
+     844,
+     834,
+     479,
+     1006,
+     756,
+     898,
+     3761,
+     1346
+    ]
+   },
+   "tokens": {
+    "prompt": 9911.634615384615,
+    "output": 146.8846153846154,
+    "thinking": 0
+   },
+   "calibrationAuc": 0.6380670611439843,
+   "meanConfidence": 0.7763461538461538,
+   "distinctTagsPerSession": 2.6666666666666665,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 7,
+    "ok": 39,
+    "shape": 2,
+    "rules": 4
+   },
+   "outcomes": {
+    "delivered": 39,
+    "slow": 0,
+    "verify": 13,
+    "declined": 0,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 3,
+     "share": 0.057692307692307696,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the knight clears # with a #-tile run-up (# with a full ru",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "patrol-wide-pit"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a tile; a finish only adds to empty cells (use kind \"fi",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-down"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # lower; the kni",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "shape: nothing new: every add restates a tile already in the level",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "ultraslime-platform"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the drawing so far jumps at most #, so keep gaps to # or l",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "mixed-4-coins"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "maze": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "patrol": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 12,
+     "n": 13,
+     "est": 0.9230769230769231,
+     "lo": 0.666860488286395,
+     "hi": 0.986289578909774
+    }
+   },
+   "thinkingApplied": "{\"enabled\":false}",
+   "thinkingRequested": "{\"enabled\":false}",
+   "thinkingMismatch": false,
+   "wallMs": 23518
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@1024",
+   "label": "deepseek-v4.1-flash (bayleaf) · think 1024",
+   "provider": "bayleaf",
+   "model": "openrouter:deepseek/deepseek-v4.1-flash",
+   "thinking": "1024",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 13,
+    "n": 52,
+    "est": 0.25,
+    "lo": 0.15233153802596916,
+    "hi": 0.3820645805412581
+   },
+   "timeoutRate": {
+    "k": 28,
+    "n": 52,
+    "est": 0.5384615384615384,
+    "lo": 0.40503611226970826,
+    "hi": 0.6665952541045644
+   },
+   "schemaOk": {
+    "k": 39,
+    "n": 39,
+    "est": 1,
+    "lo": 0.9103331450047065,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 38,
+    "n": 39,
+    "est": 0.9743589743589743,
+    "lo": 0.8681900970295746,
+    "hi": 0.9954592969492493
+   },
+   "playFirstTry": {
+    "k": 32,
+    "n": 38,
+    "est": 0.8421052631578947,
+    "lo": 0.6958318808733855,
+    "hi": 0.925561366282787
+   },
+   "playAfterSendBack": {
+    "k": 33,
+    "n": 38,
+    "est": 0.868421052631579,
+    "lo": 0.7267314042437727,
+    "hi": 0.9424613234628749
+   },
+   "delivered": {
+    "k": 21,
+    "n": 52,
+    "est": 0.40384615384615385,
+    "lo": 0.281597337866733,
+    "hi": 0.5393242461975851
+   },
+   "expectMet": {
+    "k": 17,
+    "n": 23,
+    "est": 0.7391304347826086,
+    "lo": 0.5352999499700668,
+    "hi": 0.8745138402805501
+   },
+   "coordAccuracy": {
+    "k": 34,
+    "n": 38,
+    "est": 0.8947368421052632,
+    "lo": 0.7586947814426721,
+    "hi": 0.9582974268144502
+   },
+   "latency": {
+    "p50": {
+     "est": 11908,
+     "lo": 7934,
+     "hi": 20305
+    },
+    "p90": 36910.600000000006,
+    "p99": 51045.23999999999,
+    "mean": 16615.128205128207,
+    "withinBudget": {
+     "k": 24,
+     "n": 39,
+     "est": 0.6153846153846154,
+     "lo": 0.4589906133666948,
+     "hi": 0.7510862662497759
+    },
+    "samples": [
+     2237,
+     2741,
+     20305,
+     2229,
+     33050,
+     17724,
+     2927,
+     2956,
+     2068,
+     7934,
+     52775,
+     12344,
+     23244,
+     22668,
+     14626,
+     4500,
+     32041,
+     26323,
+     21832,
+     3749,
+     14182,
+     36550,
+     11414,
+     8412,
+     3686,
+     38353,
+     2830,
+     31117,
+     11908,
+     48223,
+     30751,
+     3179,
+     14508,
+     11408,
+     2807,
+     8051,
+     46978,
+     11558,
+     3802
+    ]
+   },
+   "tokens": {
+    "prompt": 9981.74358974359,
+    "output": 4259.692307692308,
+    "thinking": 4073.3333333333335
+   },
+   "calibrationAuc": 0.5755208333333334,
+   "meanConfidence": 0.8210526315789476,
+   "distinctTagsPerSession": 2,
+   "varietyViolations": 2,
+   "stages": {
+    "measure": 3,
+    "ok": 32,
+    "rules": 2,
+    "agent": 1
+   },
+   "outcomes": {
+    "delivered": 21,
+    "slow": 11,
+    "verify": 6,
+    "declined": 1,
+    "schema": 0,
+    "error": 13
+   },
+   "failures": [
+    {
+     "key": "call: timed out",
+     "n": 13,
+     "share": 0.25,
+     "example": "stairs-solid-hill"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "agent: the fix does not get the knight past (x,y): it still cannot reach column # (the ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 2,
+     "n": 7,
+     "est": 0.2857142857142857,
+     "lo": 0.08221892324928332,
+     "hi": 0.6410655504689458
+    },
+    "gaps": {
+     "k": 3,
+     "n": 7,
+     "est": 0.42857142857142855,
+     "lo": 0.15821985399244537,
+     "hi": 0.7495416372469643
+    },
+    "platforms": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "coins": {
+     "k": 1,
+     "n": 7,
+     "est": 0.14285714285714285,
+     "lo": 0.025679624057823897,
+     "hi": 0.5131278321392249
+    },
+    "maze": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "patrol": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "enemies": {
+     "k": 1,
+     "n": 3,
+     "est": 0.3333333333333333,
+     "lo": 0.06149194402093078,
+     "hi": 0.7923404011921757
+    },
+    "misc": {
+     "k": 8,
+     "n": 13,
+     "est": 0.6153846153846154,
+     "lo": 0.3552289133643685,
+     "hi": 0.8229029231436777
+    }
+   },
+   "thinkingApplied": "{\"max_tokens\":1024,\"exclude\":true}",
+   "thinkingRequested": "{\"max_tokens\":1024,\"exclude\":true}",
+   "thinkingMismatch": false,
+   "wallMs": 568381
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@4096",
+   "label": "deepseek-v4.1-flash (bayleaf) · think 4096",
+   "provider": "bayleaf",
+   "model": "openrouter:deepseek/deepseek-v4.1-flash",
+   "thinking": "4096",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 16,
+    "n": 52,
+    "est": 0.3076923076923077,
+    "lo": 0.199147278782216,
+    "hi": 0.4426958893464204
+   },
+   "timeoutRate": {
+    "k": 28,
+    "n": 52,
+    "est": 0.5384615384615384,
+    "lo": 0.40503611226970826,
+    "hi": 0.6665952541045644
+   },
+   "schemaOk": {
+    "k": 36,
+    "n": 36,
+    "est": 1,
+    "lo": 0.9035813700311206,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 35,
+    "n": 36,
+    "est": 0.9722222222222222,
+    "lo": 0.8583028121147521,
+    "hi": 0.9950795929146393
+   },
+   "playFirstTry": {
+    "k": 30,
+    "n": 35,
+    "est": 0.8571428571428571,
+    "lo": 0.7062444577337144,
+    "hi": 0.9373976896017628
+   },
+   "playAfterSendBack": {
+    "k": 30,
+    "n": 35,
+    "est": 0.8571428571428571,
+    "lo": 0.7062444577337144,
+    "hi": 0.9373976896017628
+   },
+   "delivered": {
+    "k": 21,
+    "n": 52,
+    "est": 0.40384615384615385,
+    "lo": 0.281597337866733,
+    "hi": 0.5393242461975851
+   },
+   "expectMet": {
+    "k": 16,
+    "n": 21,
+    "est": 0.7619047619047619,
+    "lo": 0.5490882614178733,
+    "hi": 0.8937198704460038
+   },
+   "coordAccuracy": {
+    "k": 34,
+    "n": 35,
+    "est": 0.9714285714285714,
+    "lo": 0.8546691262822592,
+    "hi": 0.9949385082005704
+   },
+   "latency": {
+    "p50": {
+     "est": 9311,
+     "lo": 6442,
+     "hi": 17676
+    },
+    "p90": 40730,
+    "p99": 50716.99999999999,
+    "mean": 17310.027777777777,
+    "withinBudget": {
+     "k": 24,
+     "n": 36,
+     "est": 0.6666666666666666,
+     "lo": 0.5033399774204477,
+     "hi": 0.7978538125899257
+    },
+    "samples": [
+     1340,
+     4397,
+     43117,
+     4416,
+     12083,
+     35664,
+     2508,
+     4856,
+     8935,
+     52222,
+     47922,
+     46545,
+     14681,
+     33783,
+     10017,
+     38343,
+     7432,
+     20671,
+     26931,
+     9687,
+     5903,
+     6346,
+     4011,
+     5295,
+     38291,
+     14850,
+     6566,
+     3366,
+     7876,
+     13182,
+     5169,
+     6538,
+     37880,
+     8547,
+     27789,
+     6002
+    ]
+   },
+   "tokens": {
+    "prompt": 9937.694444444445,
+    "output": 4129.222222222223,
+    "thinking": 3945.972222222222
+   },
+   "calibrationAuc": 0.38,
+   "meanConfidence": 0.8368571428571431,
+   "distinctTagsPerSession": 2,
+   "varietyViolations": 1,
+   "stages": {
+    "measure": 2,
+    "ok": 30,
+    "rules": 3
+   },
+   "outcomes": {
+    "delivered": 21,
+    "slow": 9,
+    "verify": 5,
+    "declined": 1,
+    "schema": 0,
+    "error": 16
+   },
+   "failures": [
+    {
+     "key": "call: timed out",
+     "n": 16,
+     "share": 0.3076923076923077,
+     "example": "stairs-two-steps-ambiguous"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # lower; the kni",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 2,
+     "n": 7,
+     "est": 0.2857142857142857,
+     "lo": 0.08221892324928332,
+     "hi": 0.6410655504689458
+    },
+    "gaps": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "platforms": {
+     "k": 0,
+     "n": 5,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.43448246865939283
+    },
+    "coins": {
+     "k": 0,
+     "n": 7,
+     "est": 0,
+     "lo": 0,
+     "hi": 0.35433043867586833
+    },
+    "maze": {
+     "k": 1,
+     "n": 5,
+     "est": 0.2,
+     "lo": 0.03622410822563066,
+     "hi": 0.6244653729700049
+    },
+    "patrol": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "enemies": {
+     "k": 1,
+     "n": 3,
+     "est": 0.3333333333333333,
+     "lo": 0.06149194402093078,
+     "hi": 0.7923404011921757
+    },
+    "misc": {
+     "k": 10,
+     "n": 13,
+     "est": 0.7692307692307693,
+     "lo": 0.49743623839480355,
+     "hi": 0.918204713457304
+    }
+   },
+   "thinkingApplied": "{\"max_tokens\":4096,\"exclude\":true}",
+   "thinkingRequested": "{\"max_tokens\":4096,\"exclude\":true}",
+   "thinkingMismatch": false,
+   "wallMs": 562783
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@off",
+   "label": "gpt-oss-120b (bayleaf) · think off",
+   "provider": "bayleaf",
+   "model": "openrouter:openai/gpt-oss-120b",
+   "thinking": "off",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 49,
+    "n": 52,
+    "est": 0.9423076923076923,
+    "lo": 0.8435748852621204,
+    "hi": 0.980185828042016
+   },
+   "playFirstTry": {
+    "k": 40,
+    "n": 49,
+    "est": 0.8163265306122449,
+    "lo": 0.68642397281645,
+    "hi": 0.9002365898610293
+   },
+   "playAfterSendBack": {
+    "k": 41,
+    "n": 49,
+    "est": 0.8367346938775511,
+    "lo": 0.7096366145094091,
+    "hi": 0.9148730167279078
+   },
+   "delivered": {
+    "k": 40,
+    "n": 52,
+    "est": 0.7692307692307693,
+    "lo": 0.6386621733014147,
+    "hi": 0.8627573913184946
+   },
+   "expectMet": {
+    "k": 18,
+    "n": 30,
+    "est": 0.6,
+    "lo": 0.42320360121215705,
+    "hi": 0.7540937198355525
+   },
+   "coordAccuracy": {
+    "k": 46,
+    "n": 49,
+    "est": 0.9387755102040817,
+    "lo": 0.8347951205456138,
+    "hi": 0.9789598534908898
+   },
+   "latency": {
+    "p50": {
+     "est": 3334,
+     "lo": 2930.5,
+     "hi": 4165
+    },
+    "p90": 5617.099999999999,
+    "p99": 8958.940000000002,
+    "mean": 3747.3846153846152,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     4648,
+     3871,
+     5141,
+     4165,
+     2324,
+     3069,
+     2939,
+     3786,
+     1992,
+     2059,
+     4622,
+     3212,
+     4546,
+     2020,
+     3435,
+     9421,
+     4986,
+     8233,
+     1968,
+     4946,
+     1708,
+     6520,
+     4642,
+     2343,
+     2621,
+     4193,
+     4572,
+     2922,
+     5114,
+     8515,
+     4488,
+     2764,
+     4876,
+     2652,
+     6185,
+     2978,
+     1559,
+     5670,
+     3668,
+     2577,
+     3134,
+     2164,
+     5018,
+     1165,
+     3470,
+     3542,
+     2120,
+     1965,
+     3233,
+     1924,
+     3086,
+     2093
+    ]
+   },
+   "tokens": {
+    "prompt": 10033.365384615385,
+    "output": 564.7115384615385,
+    "thinking": 355.46153846153845
+   },
+   "calibrationAuc": 0.42083333333333334,
+   "meanConfidence": 0.8138775510204079,
+   "distinctTagsPerSession": 2.5555555555555554,
+   "varietyViolations": 0,
+   "stages": {
+    "measure": 5,
+    "ok": 40,
+    "shape": 1,
+    "rules": 3
+   },
+   "outcomes": {
+    "delivered": 40,
+    "slow": 0,
+    "verify": 9,
+    "declined": 3,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "stairs-up-2wide"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "stairs-floating-over-pit"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a tile; a finish only adds to empty cells (use kind \"fi",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-down"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # lower; the kni",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "alternating-platforms"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 4,
+     "n": 7,
+     "est": 0.5714285714285714,
+     "lo": 0.25045836275303557,
+     "hi": 0.8417801460075546
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "maze": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "patrol": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 12,
+     "n": 13,
+     "est": 0.9230769230769231,
+     "lo": 0.666860488286395,
+     "hi": 0.986289578909774
+    }
+   },
+   "thinkingApplied": "{\"effort\":\"minimal\",\"exclude\":true}",
+   "thinkingRequested": "{\"enabled\":false}",
+   "thinkingMismatch": true,
+   "wallMs": 57145
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "label": "gpt-oss-120b (bayleaf) · think 1024",
+   "provider": "bayleaf",
+   "model": "openrouter:openai/gpt-oss-120b",
+   "thinking": "1024",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 49,
+    "n": 52,
+    "est": 0.9423076923076923,
+    "lo": 0.8435748852621204,
+    "hi": 0.980185828042016
+   },
+   "playFirstTry": {
+    "k": 41,
+    "n": 49,
+    "est": 0.8367346938775511,
+    "lo": 0.7096366145094091,
+    "hi": 0.9148730167279078
+   },
+   "playAfterSendBack": {
+    "k": 41,
+    "n": 49,
+    "est": 0.8367346938775511,
+    "lo": 0.7096366145094091,
+    "hi": 0.9148730167279078
+   },
+   "delivered": {
+    "k": 41,
+    "n": 52,
+    "est": 0.7884615384615384,
+    "lo": 0.6596789525967048,
+    "hi": 0.8775562952103406
+   },
+   "expectMet": {
+    "k": 19,
+    "n": 30,
+    "est": 0.6333333333333333,
+    "lo": 0.4551356351862472,
+    "hi": 0.7812607928773656
+   },
+   "coordAccuracy": {
+    "k": 46,
+    "n": 49,
+    "est": 0.9387755102040817,
+    "lo": 0.8347951205456138,
+    "hi": 0.9789598534908898
+   },
+   "latency": {
+    "p50": {
+     "est": 3061.5,
+     "lo": 2701,
+     "hi": 3327
+    },
+    "p90": 4557.599999999999,
+    "p99": 6782.980000000002,
+    "mean": 3156.75,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     4482,
+     3402,
+     3112,
+     3423,
+     2160,
+     1527,
+     2788,
+     3034,
+     1530,
+     2561,
+     2446,
+     2068,
+     2958,
+     3427,
+     2781,
+     1981,
+     3335,
+     6145,
+     3288,
+     3782,
+     7447,
+     5887,
+     5045,
+     3279,
+     2375,
+     2704,
+     2329,
+     2454,
+     3327,
+     2621,
+     3084,
+     3863,
+     3259,
+     1365,
+     4566,
+     5919,
+     1608,
+     3401,
+     3889,
+     3906,
+     1819,
+     1288,
+     3969,
+     3190,
+     2427,
+     1616,
+     2435,
+     3483,
+     3477,
+     2062,
+     3039,
+     2788
+    ]
+   },
+   "tokens": {
+    "prompt": 10048.711538461539,
+    "output": 523.4807692307693,
+    "thinking": 290.78846153846155
+   },
+   "calibrationAuc": 0.3902439024390244,
+   "meanConfidence": 0.8275510204081632,
+   "distinctTagsPerSession": 2.4444444444444446,
+   "varietyViolations": 1,
+   "stages": {
+    "ok": 41,
+    "measure": 3,
+    "rules": 4,
+    "agent": 1
+   },
+   "outcomes": {
+    "delivered": 41,
+    "slow": 0,
+    "verify": 8,
+    "declined": 3,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # lower; the kni",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-floating-over-pit"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "agent: the fix does not get the knight past (x,y): it still cannot reach column # (the ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-high-ledge"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight cannot reach # rows up",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-pit-high-platform"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, at the same heig",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-pit-mid-level"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "coins": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "maze": {
+     "k": 3,
+     "n": 5,
+     "est": 0.6,
+     "lo": 0.23072427940911855,
+     "hi": 0.8823792268590028
+    },
+    "patrol": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "enemies": {
+     "k": 2,
+     "n": 3,
+     "est": 0.6666666666666666,
+     "lo": 0.2076595988078242,
+     "hi": 0.9385080559790691
+    },
+    "misc": {
+     "k": 13,
+     "n": 13,
+     "est": 1,
+     "lo": 0.7719046248681998,
+     "hi": 1
+    }
+   },
+   "thinkingApplied": "{\"max_tokens\":1024,\"exclude\":true}",
+   "thinkingRequested": "{\"max_tokens\":1024,\"exclude\":true}",
+   "thinkingMismatch": false,
+   "wallMs": 48508
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@4096",
+   "label": "gpt-oss-120b (bayleaf) · think 4096",
+   "provider": "bayleaf",
+   "model": "openrouter:openai/gpt-oss-120b",
+   "thinking": "4096",
+   "repeats": 1,
+   "cases": 52,
+   "calls": 52,
+   "errorRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "timeoutRate": {
+    "k": 0,
+    "n": 52,
+    "est": 0,
+    "lo": 0,
+    "hi": 0.06879223713445441
+   },
+   "schemaOk": {
+    "k": 52,
+    "n": 52,
+    "est": 1,
+    "lo": 0.9312077628655455,
+    "hi": 1
+   },
+   "actRate": {
+    "k": 48,
+    "n": 52,
+    "est": 0.9230769230769231,
+    "lo": 0.8182643750912105,
+    "hi": 0.9696806550257896
+   },
+   "playFirstTry": {
+    "k": 39,
+    "n": 48,
+    "est": 0.8125,
+    "lo": 0.6806013273387145,
+    "hi": 0.8980860909434855
+   },
+   "playAfterSendBack": {
+    "k": 41,
+    "n": 48,
+    "est": 0.8541666666666666,
+    "lo": 0.728328233591317,
+    "hi": 0.9275175071285093
+   },
+   "delivered": {
+    "k": 39,
+    "n": 52,
+    "est": 0.75,
+    "lo": 0.6179354194587419,
+    "hi": 0.8476684619740309
+   },
+   "expectMet": {
+    "k": 20,
+    "n": 30,
+    "est": 0.6666666666666666,
+    "lo": 0.4878005150467802,
+    "hi": 0.8076950200327357
+   },
+   "coordAccuracy": {
+    "k": 45,
+    "n": 48,
+    "est": 0.9375,
+    "lo": 0.8316456183361519,
+    "hi": 0.9785167672589278
+   },
+   "latency": {
+    "p50": {
+     "est": 3201,
+     "lo": 2514.5,
+     "hi": 3605
+    },
+    "p90": 4748.3,
+    "p99": 8053.220000000008,
+    "mean": 3247.730769230769,
+    "withinBudget": {
+     "k": 52,
+     "n": 52,
+     "est": 1,
+     "lo": 0.9312077628655455,
+     "hi": 1
+    },
+    "samples": [
+     2413,
+     2299,
+     4015,
+     3323,
+     4361,
+     1547,
+     2081,
+     3094,
+     1400,
+     2379,
+     1342,
+     2477,
+     3207,
+     3490,
+     2572,
+     1815,
+     3875,
+     4641,
+     2492,
+     3449,
+     4181,
+     5067,
+     6104,
+     2835,
+     1194,
+     4715,
+     3923,
+     4474,
+     4752,
+     3195,
+     3127,
+     3864,
+     4848,
+     4128,
+     3220,
+     4553,
+     1425,
+     2132,
+     3992,
+     2516,
+     1399,
+     1569,
+     3397,
+     1268,
+     5493,
+     1405,
+     3243,
+     3720,
+     2513,
+     10082,
+     2844,
+     1432
+    ]
+   },
+   "tokens": {
+    "prompt": 10025.98076923077,
+    "output": 535.3076923076923,
+    "thinking": 303.9230769230769
+   },
+   "calibrationAuc": 0.5227920227920227,
+   "meanConfidence": 0.8239583333333332,
+   "distinctTagsPerSession": 2.3333333333333335,
+   "varietyViolations": 1,
+   "stages": {
+    "ok": 39,
+    "shape": 1,
+    "measure": 3,
+    "rules": 5
+   },
+   "outcomes": {
+    "delivered": 39,
+    "slow": 0,
+    "verify": 9,
+    "declined": 4,
+    "schema": 0,
+    "error": 0
+   },
+   "failures": [
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, # lower; the kni",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "half-block-hops"
+    },
+    {
+     "key": "rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y",
+     "n": 2,
+     "share": 0.038461538461538464,
+     "example": "platform-under-ceiling"
+    },
+    {
+     "key": "shape: cell (x,y) already holds a tile; a finish only adds to empty cells (use kind \"fi",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-down"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "stairs-floating-over-pit"
+    },
+    {
+     "key": "measure: gap at x=# is # wide and # up; the knight clears # with a #-tile run-up (# with ",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "zigzag-walls"
+    },
+    {
+     "key": "measure: gap at x=# is # wide; the knight clears # with a #-tile run-up (# with a full ru",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-wide-pit"
+    },
+    {
+     "key": "rules: blocked at (x,y): the next surface (x,y) is # empty tiles away, at the same heig",
+     "n": 1,
+     "share": 0.019230769230769232,
+     "example": "patrol-pit-mid-level"
+    }
+   ],
+   "byFamily": {
+    "staircase": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "gaps": {
+     "k": 6,
+     "n": 7,
+     "est": 0.8571428571428571,
+     "lo": 0.486872167860775,
+     "hi": 0.9743203759421759
+    },
+    "platforms": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "coins": {
+     "k": 5,
+     "n": 7,
+     "est": 0.7142857142857143,
+     "lo": 0.3589344495310541,
+     "hi": 0.9177810767507166
+    },
+    "maze": {
+     "k": 4,
+     "n": 5,
+     "est": 0.8,
+     "lo": 0.375534627029995,
+     "hi": 0.9637758917743693
+    },
+    "patrol": {
+     "k": 2,
+     "n": 5,
+     "est": 0.4,
+     "lo": 0.11762077314099711,
+     "hi": 0.7692757205908813
+    },
+    "enemies": {
+     "k": 3,
+     "n": 3,
+     "est": 1,
+     "lo": 0.43850296436068037,
+     "hi": 1
+    },
+    "misc": {
+     "k": 12,
+     "n": 13,
+     "est": 0.9230769230769231,
+     "lo": 0.666860488286395,
+     "hi": 0.986289578909774
+    }
+   },
+   "thinkingApplied": "{\"max_tokens\":4096,\"exclude\":true}",
+   "thinkingRequested": "{\"max_tokens\":4096,\"exclude\":true}",
+   "thinkingMismatch": false,
+   "wallMs": 60638
+  }
+ ],
+ "comparisons": [
+  {
+   "id": "markov",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.019230769230769232,
+    "lo": -0.17307692307692307,
+    "hi": 0.11538461538461539
+   },
+   "mcnemar": {
+    "b": 8,
+    "c": 7,
+    "p": 0.9999999999999938
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2003,
+    "z": 4.4822442746843185,
+    "p": 0.0000073928729975580865,
+    "probALess": 0.25924556213017746
+   },
+   "p50Ratio": 2
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@off",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.23076923076923078,
+    "lo": -0.40384615384615385,
+    "hi": -0.057692307692307696
+   },
+   "mcnemar": {
+    "b": 18,
+    "c": 6,
+    "p": 0.022655844688415125
+   },
+   "pAdj": 0.2718701362609815,
+   "latency": {
+    "u": 2652,
+    "z": 8.87655436236515,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 7648
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@1024",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.23076923076923078,
+    "lo": -0.40384615384615385,
+    "hi": -0.057692307692307696
+   },
+   "mcnemar": {
+    "b": 17,
+    "c": 5,
+    "p": 0.01690053939819321
+   },
+   "pAdj": 0.21970701217651173,
+   "latency": {
+    "u": 2704,
+    "z": 8.916555538445328,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 9314
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@4096",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.6538461538461539,
+    "lo": -0.7884615384615384,
+    "hi": -0.5192307692307693
+   },
+   "mcnemar": {
+    "b": 34,
+    "c": 0,
+    "p": 1.164153218269349e-10
+   },
+   "pAdj": 2.211891114711763e-9,
+   "latency": {
+    "u": 2288,
+    "z": 8.567463755670504,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 27440
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@off",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.25,
+    "lo": -0.4230769230769231,
+    "hi": -0.07692307692307693
+   },
+   "mcnemar": {
+    "b": 18,
+    "c": 5,
+    "p": 0.010622024536132736
+   },
+   "pAdj": 0.14870834350585832,
+   "latency": {
+    "u": 2236,
+    "z": 8.518614764129,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 4664
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@1024",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.2692307692307692,
+    "lo": -0.4423076923076923,
+    "hi": -0.09615384615384616
+   },
+   "mcnemar": {
+    "b": 20,
+    "c": 6,
+    "p": 0.009355306625366187
+   },
+   "pAdj": 0.1403295993804928,
+   "latency": {
+    "u": 2496,
+    "z": 8.750651841672594,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 11775.5
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@4096",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.6153846153846154,
+    "lo": -0.75,
+    "hi": -0.4807692307692308
+   },
+   "mcnemar": {
+    "b": 32,
+    "c": 0,
+    "p": 4.656612873077396e-10
+   },
+   "pAdj": 8.381903171539312e-9,
+   "latency": {
+    "u": 1768,
+    "z": 8.010891835705719,
+    "p": 1.1102230246251565e-15,
+    "probALess": 0
+   },
+   "p50Ratio": 20664
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@off",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.038461538461538464,
+    "lo": -0.19230769230769232,
+    "hi": 0.11538461538461539
+   },
+   "mcnemar": {
+    "b": 9,
+    "c": 7,
+    "p": 0.8036193847656201
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2704,
+    "z": 8.916555538445328,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 1262.5
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@1024",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.057692307692307696,
+    "lo": -0.21153846153846154,
+    "hi": 0.07692307692307693
+   },
+   "mcnemar": {
+    "b": 9,
+    "c": 6,
+    "p": 0.6072387695312466
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2704,
+    "z": 8.916604487879686,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 4862
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@4096",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.15384615384615385,
+    "lo": -0.3076923076923077,
+    "hi": -0.019230769230769232
+   },
+   "mcnemar": {
+    "b": 12,
+    "c": 4,
+    "p": 0.07681274414062503
+   },
+   "pAdj": 0.8449401855468753,
+   "latency": {
+    "u": 2704,
+    "z": 8.916555538445328,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 10240.5
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@off",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.019230769230769232,
+    "lo": -0.15384615384615385,
+    "hi": 0.11538461538461539
+   },
+   "mcnemar": {
+    "b": 6,
+    "c": 5,
+    "p": 0.9999999999999973
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2704,
+    "z": 8.916604487879686,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 2508.5
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.038461538461538464,
+    "lo": -0.17307692307692307,
+    "hi": 0.09663461538461277
+   },
+   "mcnemar": {
+    "b": 8,
+    "c": 6,
+    "p": 0.7905273437499982
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2652,
+    "z": 8.87655436236515,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 2322
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@4096",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.038461538461538464,
+    "lo": -0.17307692307692307,
+    "hi": 0.09615384615384616
+   },
+   "mcnemar": {
+    "b": 8,
+    "c": 6,
+    "p": 0.7905273437499982
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2652,
+    "z": 8.87655436236515,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 2318
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": 0,
+    "lo": -0.11538461538461539,
+    "hi": 0.115865384615382
+   },
+   "mcnemar": {
+    "b": 5,
+    "c": 5,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2704,
+    "z": 8.916580013061738,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 1052
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@1024",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.34615384615384615,
+    "lo": -0.5192307692307693,
+    "hi": -0.15384615384615385
+   },
+   "mcnemar": {
+    "b": 23,
+    "c": 5,
+    "p": 0.0009122341871261526
+   },
+   "pAdj": 0.014595746994018442,
+   "latency": {
+    "u": 2028,
+    "z": 8.309295782939758,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 11908
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@4096",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.34615384615384615,
+    "lo": -0.5192307692307693,
+    "hi": -0.17307692307692307
+   },
+   "mcnemar": {
+    "b": 22,
+    "c": 4,
+    "p": 0.0005335211753845257
+   },
+   "pAdj": 0.009069859981536936,
+   "latency": {
+    "u": 1872,
+    "z": 8.135736090183029,
+    "p": 4.440892098500626e-16,
+    "probALess": 0
+   },
+   "p50Ratio": 9311
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@off",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": 0.019230769230769232,
+    "lo": -0.11538461538461539,
+    "hi": 0.15384615384615385
+   },
+   "mcnemar": {
+    "b": 5,
+    "c": 6,
+    "p": 0.9999999999999973
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2704,
+    "z": 8.916555538445328,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 3334
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": 0.038461538461538464,
+    "lo": -0.07692307692307693,
+    "hi": 0.17307692307692307
+   },
+   "mcnemar": {
+    "b": 4,
+    "c": 6,
+    "p": 0.7539062500000006
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2704,
+    "z": 8.916580013061738,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 3061.5
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@4096",
+   "baseline": "algo",
+   "n": 52,
+   "deliveredDiff": {
+    "est": 0,
+    "lo": -0.1346153846153846,
+    "hi": 0.1346153846153846
+   },
+   "mcnemar": {
+    "b": 6,
+    "c": 6,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2704,
+    "z": 8.916555538445328,
+    "p": 0,
+    "probALess": 0
+   },
+   "p50Ratio": 3201
+  }
+ ],
+ "thinkingEffects": [
+  {
+   "id": "gemini:gemini-3.7-flash@1024",
+   "baseline": "gemini:gemini-3.7-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": 0,
+    "lo": -0.1346153846153846,
+    "hi": 0.1346153846153846
+   },
+   "mcnemar": {
+    "b": 7,
+    "c": 7,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 1368,
+    "z": 0.27703617599943736,
+    "p": 0.7817524570808483,
+    "probALess": 0.48416289592760176
+   },
+   "p50Ratio": 1.2178347280334727,
+   "model": "gemini-3.7-flash",
+   "from": "off",
+   "to": "1024"
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@4096",
+   "baseline": "gemini:gemini-3.7-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.4230769230769231,
+    "lo": -0.5769230769230769,
+    "hi": -0.25
+   },
+   "mcnemar": {
+    "b": 24,
+    "c": 2,
+    "p": 0.000010490417480468889
+   },
+   "pAdj": 0.000020980834960937778,
+   "latency": {
+    "u": 1876,
+    "z": 5.627492515700066,
+    "p": 1.8334707752032386e-8,
+    "probALess": 0.16399286987522277
+   },
+   "p50Ratio": 3.587866108786611,
+   "model": "gemini-3.7-flash",
+   "from": "off",
+   "to": "4096"
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@1024",
+   "baseline": "gemini:gemini-3.8-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.019230769230769232,
+    "lo": -0.11538461538461539,
+    "hi": 0.057692307692307696
+   },
+   "mcnemar": {
+    "b": 3,
+    "c": 2,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 1404,
+    "z": 2.957227953482354,
+    "p": 0.0031043228151199642,
+    "probALess": 0.31976744186046513
+   },
+   "p50Ratio": 2.5247641509433962,
+   "model": "gemini-3.8-flash",
+   "from": "off",
+   "to": "1024"
+  },
+  {
+   "id": "gemini:gemini-3.8-flash@4096",
+   "baseline": "gemini:gemini-3.8-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.36538461538461536,
+    "lo": -0.5192307692307693,
+    "hi": -0.21153846153846154
+   },
+   "mcnemar": {
+    "b": 21,
+    "c": 2,
+    "p": 0.00006604194641113291
+   },
+   "pAdj": 0.00013208389282226581,
+   "latency": {
+    "u": 1207,
+    "z": 4.882886034777234,
+    "p": 0.0000010469144560154575,
+    "probALess": 0.17441860465116277
+   },
+   "p50Ratio": 4.430531732418525,
+   "model": "gemini-3.8-flash",
+   "from": "off",
+   "to": "4096"
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@1024",
+   "baseline": "gemini:gemini-2.5-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.019230769230769232,
+    "lo": -0.1346153846153846,
+    "hi": 0.07692307692307693
+   },
+   "mcnemar": {
+    "b": 4,
+    "c": 3,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 2648,
+    "z": 8.425582747135513,
+    "p": 0,
+    "probALess": 0.020710059171597628
+   },
+   "p50Ratio": 3.851089108910891,
+   "model": "gemini-2.5-flash",
+   "from": "off",
+   "to": "1024"
+  },
+  {
+   "id": "gemini:gemini-2.5-flash@4096",
+   "baseline": "gemini:gemini-2.5-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.11538461538461539,
+    "lo": -0.25,
+    "hi": 0.019230769230769232
+   },
+   "mcnemar": {
+    "b": 9,
+    "c": 3,
+    "p": 0.14599609374999928
+   },
+   "pAdj": 0.29199218749999856,
+   "latency": {
+    "u": 2683,
+    "z": 8.653079331105044,
+    "p": 0,
+    "probALess": 0.0077662721893491105
+   },
+   "p50Ratio": 8.11128712871287,
+   "model": "gemini-2.5-flash",
+   "from": "off",
+   "to": "4096"
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "baseline": "bayleaf:openrouter:z-ai/glm-5.3-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.019230769230769232,
+    "lo": -0.09615384615384616,
+    "hi": 0.057692307692307696
+   },
+   "mcnemar": {
+    "b": 3,
+    "c": 2,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 1359,
+    "z": 0.2176724764652752,
+    "p": 0.82768438457436,
+    "probALess": 0.4875565610859729
+   },
+   "p50Ratio": 0.9256527805461431,
+   "model": "bayleaf:openrouter:z-ai/glm-5.3-flash",
+   "from": "off",
+   "to": "1024"
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@4096",
+   "baseline": "bayleaf:openrouter:z-ai/glm-5.3-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.019230769230769232,
+    "lo": -0.11538461538461539,
+    "hi": 0.07692307692307693
+   },
+   "mcnemar": {
+    "b": 4,
+    "c": 3,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 1325.5,
+    "z": -0.0032980768808195432,
+    "p": 0.9973685030115826,
+    "probALess": 0.5001885369532428
+   },
+   "p50Ratio": 0.9240582021128164,
+   "model": "bayleaf:openrouter:z-ai/glm-5.3-flash",
+   "from": "off",
+   "to": "4096"
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@1024",
+   "baseline": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.34615384615384615,
+    "lo": -0.5,
+    "hi": -0.19230769230769232
+   },
+   "mcnemar": {
+    "b": 21,
+    "c": 3,
+    "p": 0.0002771615982055647
+   },
+   "pAdj": 0.0002771615982055647,
+   "latency": {
+    "u": 1990,
+    "z": 7.827341477119802,
+    "p": 4.884981308350689e-15,
+    "probALess": 0.018737672583826415
+   },
+   "p50Ratio": 11.319391634980988,
+   "model": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash",
+   "from": "off",
+   "to": "1024"
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@4096",
+   "baseline": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.34615384615384615,
+    "lo": -0.5,
+    "hi": -0.19230769230769232
+   },
+   "mcnemar": {
+    "b": 20,
+    "c": 2,
+    "p": 0.00012111663818359315
+   },
+   "pAdj": 0.0002422332763671863,
+   "latency": {
+    "u": 1853,
+    "z": 7.782407102837187,
+    "p": 7.105427357601002e-15,
+    "probALess": 0.010149572649572614
+   },
+   "p50Ratio": 8.850760456273765,
+   "model": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash",
+   "from": "off",
+   "to": "4096"
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "baseline": "bayleaf:openrouter:openai/gpt-oss-120b@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": 0.019230769230769232,
+    "lo": -0.057692307692307696,
+    "hi": 0.09615384615384616
+   },
+   "mcnemar": {
+    "b": 2,
+    "c": 3,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 1111.5,
+    "z": -1.5635437119491442,
+    "p": 0.11792478411953078,
+    "probALess": 0.5889423076923077
+   },
+   "p50Ratio": 0.9182663467306539,
+   "model": "bayleaf:openrouter:openai/gpt-oss-120b",
+   "from": "off",
+   "to": "1024"
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@4096",
+   "baseline": "bayleaf:openrouter:openai/gpt-oss-120b@off",
+   "n": 52,
+   "deliveredDiff": {
+    "est": -0.019230769230769232,
+    "lo": -0.1346153846153846,
+    "hi": 0.09615384615384616
+   },
+   "mcnemar": {
+    "b": 5,
+    "c": 4,
+    "p": 1
+   },
+   "pAdj": 1,
+   "latency": {
+    "u": 1137,
+    "z": -1.39775511358947,
+    "p": 0.16218672771573361,
+    "probALess": 0.5795118343195267
+   },
+   "p50Ratio": 0.9601079784043192,
+   "model": "bayleaf:openrouter:openai/gpt-oss-120b",
+   "from": "off",
+   "to": "4096"
+  }
+ ],
+ "e2e": [
+  {
+   "id": "algo",
+   "label": "algo",
+   "sessions": 5,
+   "minutes": 3.439109154866667,
+   "savedShare": {
+    "est": 0.09528224192164712,
+    "lo": -0.002973977695167286,
+    "hi": 0.2568207034601087
+   },
+   "netShare": {
+    "est": 0.09528224192164712,
+    "lo": -0.002973977695167286,
+    "hi": 0.2568207034601087
+   },
+   "correctionsPerSession": 1.8,
+   "ghostsShown": 21,
+   "ghostsPerMinute": 6.106232473105136,
+   "acceptRate": {
+    "est": 0.38095238095238093,
+    "lo": 0.19047619047619047,
+    "hi": 0.5714285714285714
+   },
+   "outcomes": {
+    "esc": 13,
+    "accepted": 8
+   },
+   "structural": {
+    "est": 0.5777353743708867,
+    "lo": 0.4615669947532743,
+    "hi": 0.7024780687166008
+   },
+   "exact": 0.4186620869885656,
+   "firstGhostS": 2.382747332999483,
+   "sinceStrokeP50S": 0.8921305830003694,
+   "calls": 264,
+   "callsPerMinute": 76.76406537617885,
+   "supersededShare": 0.4734848484848485,
+   "staleShare": 0.3068181818181818,
+   "errorShare": 0,
+   "heldNotSent": 0,
+   "callP50Ms": 1967,
+   "callP90Ms": 2704.8,
+   "callsPerShownGhost": 6.619047619047619,
+   "verified": 60,
+   "patrolFixes": 0,
+   "badSessions": 0
+  },
+  {
+   "id": "gemini:gemini-3.7-flash@off",
+   "label": "gemini-3.7-flash · think off",
+   "sessions": 5,
+   "minutes": 3.430688654183348,
+   "savedShare": {
+    "est": 0.007692307692307693,
+    "lo": 0,
+    "hi": 0.023076923076923078
+   },
+   "netShare": {
+    "est": 0.007692307692307693,
+    "lo": 0,
+    "hi": 0.023076923076923078
+   },
+   "correctionsPerSession": 0,
+   "ghostsShown": 8,
+   "ghostsPerMinute": 2.331893332915792,
+   "acceptRate": {
+    "est": 0.375,
+    "lo": 0.125,
+    "hi": 0.75
+   },
+   "outcomes": {
+    "esc": 5,
+    "accepted": 2,
+    "partial": 1
+   },
+   "structural": {
+    "est": 0.4375,
+    "lo": 0.125,
+    "hi": 0.75
+   },
+   "exact": 0.25,
+   "firstGhostS": 14.95233641699981,
+   "sinceStrokeP50S": 2.298581312000286,
+   "calls": 254,
+   "callsPerMinute": 74.03761332007639,
+   "supersededShare": 0.8385826771653543,
+   "staleShare": 0.12992125984251968,
+   "errorShare": 0.06299212598425197,
+   "heldNotSent": 0,
+   "callP50Ms": 4379,
+   "callP90Ms": 10996.800000000001,
+   "callsPerShownGhost": 3.125,
+   "verified": 10,
+   "patrolFixes": 0,
+   "badSessions": 1
+  },
+  {
+   "id": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "label": "glm-5.3-flash (bayleaf) · think 1024",
+   "sessions": 5,
+   "minutes": 3.3374500958333257,
+   "savedShare": {
+    "est": 0.13646153846153847,
+    "lo": 0,
+    "hi": 0.3133846153846154
+   },
+   "netShare": {
+    "est": 0.13326153846153846,
+    "lo": 0,
+    "hi": 0.3101846153846154
+   },
+   "correctionsPerSession": 0.4,
+   "ghostsShown": 20,
+   "ghostsPerMinute": 5.992598967987329,
+   "acceptRate": {
+    "est": 0.5,
+    "lo": 0.3,
+    "hi": 0.7
+   },
+   "outcomes": {
+    "esc": 10,
+    "accepted": 10
+   },
+   "structural": {
+    "est": 0.4982142857142858,
+    "lo": 0.304156746031746,
+    "hi": 0.6936706349206347
+   },
+   "exact": 0.43194444444444446,
+   "firstGhostS": 4.16482899999991,
+   "sinceStrokeP50S": 1.9843615835001691,
+   "calls": 222,
+   "callsPerMinute": 66.51784854465936,
+   "supersededShare": 0.7027027027027027,
+   "staleShare": 0.23423423423423423,
+   "errorShare": 0.009009009009009009,
+   "heldNotSent": 0,
+   "callP50Ms": 2208,
+   "callP90Ms": 5686.4,
+   "callsPerShownGhost": 3.2,
+   "verified": 28,
+   "patrolFixes": 0,
+   "badSessions": 1
+  },
+  {
+   "id": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "label": "deepseek-v4.1-flash (bayleaf) · think off",
+   "sessions": 5,
+   "minutes": 3.290094100716679,
+   "savedShare": {
+    "est": 0.16174358974358977,
+    "lo": 0,
+    "hi": 0.3412307692307692
+   },
+   "netShare": {
+    "est": 0.14254358974358974,
+    "lo": 0,
+    "hi": 0.32203076923076923
+   },
+   "correctionsPerSession": 2.4,
+   "ghostsShown": 25,
+   "ghostsPerMinute": 7.5985668600038725,
+   "acceptRate": {
+    "est": 0.52,
+    "lo": 0.32,
+    "hi": 0.72
+   },
+   "outcomes": {
+    "esc": 12,
+    "accepted": 12,
+    "partial": 1
+   },
+   "structural": {
+    "est": 0.5404761904761906,
+    "lo": 0.3804761904761905,
+    "hi": 0.6981428571428568
+   },
+   "exact": 0.4531428571428572,
+   "firstGhostS": 2.3292726670000703,
+   "sinceStrokeP50S": 1.030428999999538,
+   "calls": 225,
+   "callsPerMinute": 68.38710174003485,
+   "supersededShare": 0.3244444444444444,
+   "staleShare": 0.3111111111111111,
+   "errorShare": 0,
+   "heldNotSent": 0,
+   "callP50Ms": 881,
+   "callP90Ms": 1833.0000000000002,
+   "callsPerShownGhost": 6.08,
+   "verified": 82,
+   "patrolFixes": 2,
+   "badSessions": 0
+  },
+  {
+   "id": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "label": "gpt-oss-120b (bayleaf) · think 1024",
+   "sessions": 5,
+   "minutes": 5.382889856266696,
+   "savedShare": {
+    "est": 0.04291282051282051,
+    "lo": 0,
+    "hi": 0.0877128205128205
+   },
+   "netShare": {
+    "est": 0.03171282051282051,
+    "lo": 0,
+    "hi": 0.07273846153846153
+   },
+   "correctionsPerSession": 1.4,
+   "ghostsShown": 19,
+   "ghostsPerMinute": 3.5297025403335027,
+   "acceptRate": {
+    "est": 0.15789473684210525,
+    "lo": 0,
+    "hi": 0.3684210526315789
+   },
+   "outcomes": {
+    "esc": 16,
+    "accepted": 3
+   },
+   "structural": {
+    "est": 0.1754385964912281,
+    "lo": 0.03508771929824561,
+    "hi": 0.3333333333333333
+   },
+   "exact": 0.1754385964912281,
+   "firstGhostS": 4.13704137500003,
+   "sinceStrokeP50S": 2.965704959000461,
+   "calls": 272,
+   "callsPerMinute": 50.530478472142775,
+   "supersededShare": 0.5404411764705882,
+   "staleShare": 0.2536764705882353,
+   "errorShare": 0.07352941176470588,
+   "heldNotSent": 0,
+   "callP50Ms": 2768,
+   "callP90Ms": 5059.200000000001,
+   "callsPerShownGhost": 5.526315789473684,
+   "verified": 60,
+   "patrolFixes": 0,
+   "badSessions": 0
+  }
+ ],
+ "e2eSessions": [
+  {
+   "target": "algo",
+   "level": "parkour-1",
+   "durationMs": 36473.0290000001,
+   "work": 76,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 3,
+   "accepted": 0,
+   "calls": 34
+  },
+  {
+   "target": "algo",
+   "level": "maze-1",
+   "durationMs": 44503.01774999965,
+   "work": 538,
+   "saved": 0,
+   "corrections": 4,
+   "ghosts": 1,
+   "accepted": 1,
+   "calls": 78
+  },
+  {
+   "target": "algo",
+   "level": "collect-a-thon-1",
+   "durationMs": 44234.46404200047,
+   "work": 125,
+   "saved": 10,
+   "corrections": 0,
+   "ghosts": 7,
+   "accepted": 2,
+   "calls": 53
+  },
+  {
+   "target": "algo",
+   "level": "story-1",
+   "durationMs": 44012.414499999955,
+   "work": 156,
+   "saved": 68,
+   "corrections": 5,
+   "ghosts": 7,
+   "accepted": 5,
+   "calls": 66
+  },
+  {
+   "target": "algo",
+   "level": "speedrun-1",
+   "durationMs": 37123.623999999836,
+   "work": 75,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 3,
+   "accepted": 0,
+   "calls": 33
+  },
+  {
+   "target": "gemini:gemini-3.7-flash@off",
+   "level": "parkour-1",
+   "durationMs": 36294.026291999966,
+   "work": 76,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 1,
+   "accepted": 0,
+   "calls": 28
+  },
+  {
+   "target": "gemini:gemini-3.7-flash@off",
+   "level": "maze-1",
+   "durationMs": 44382.95524999965,
+   "work": 538,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 1,
+   "accepted": 1,
+   "calls": 75
+  },
+  {
+   "target": "gemini:gemini-3.7-flash@off",
+   "level": "collect-a-thon-1",
+   "durationMs": 44431.8609170001,
+   "work": 125,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 2,
+   "accepted": 0,
+   "calls": 56
+  },
+  {
+   "target": "gemini:gemini-3.7-flash@off",
+   "level": "story-1",
+   "durationMs": 43733.91283300053,
+   "work": 156,
+   "saved": 6,
+   "corrections": 0,
+   "ghosts": 3,
+   "accepted": 2,
+   "calls": 64
+  },
+  {
+   "target": "gemini:gemini-3.7-flash@off",
+   "level": "speedrun-1",
+   "durationMs": 36998.56395900063,
+   "work": 75,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 1,
+   "accepted": 0,
+   "calls": 31
+  },
+  {
+   "target": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "level": "parkour-1",
+   "durationMs": 36289.04812499974,
+   "work": 76,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 3,
+   "accepted": 1,
+   "calls": 32
+  },
+  {
+   "target": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "level": "maze-1",
+   "durationMs": 44433.97083300073,
+   "work": 538,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 1,
+   "accepted": 0,
+   "calls": 72
+  },
+  {
+   "target": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "level": "collect-a-thon-1",
+   "durationMs": 42687.58170799911,
+   "work": 125,
+   "saved": 30,
+   "corrections": 2,
+   "ghosts": 7,
+   "accepted": 4,
+   "calls": 48
+  },
+  {
+   "target": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "level": "story-1",
+   "durationMs": 39855.71245899983,
+   "work": 156,
+   "saved": 69,
+   "corrections": 0,
+   "ghosts": 6,
+   "accepted": 5,
+   "calls": 38
+  },
+  {
+   "target": "bayleaf:openrouter:z-ai/glm-5.3-flash@1024",
+   "level": "speedrun-1",
+   "durationMs": 36980.69262500014,
+   "work": 75,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 3,
+   "accepted": 0,
+   "calls": 32
+  },
+  {
+   "target": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "level": "parkour-1",
+   "durationMs": 36287.09029200021,
+   "work": 76,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 4,
+   "accepted": 0,
+   "calls": 34
+  },
+  {
+   "target": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "level": "maze-1",
+   "durationMs": 44457.420959000476,
+   "work": 538,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 1,
+   "accepted": 0,
+   "calls": 77
+  },
+  {
+   "target": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "level": "collect-a-thon-1",
+   "durationMs": 40898.650791999884,
+   "work": 125,
+   "saved": 45,
+   "corrections": 12,
+   "ghosts": 8,
+   "accepted": 4,
+   "calls": 42
+  },
+  {
+   "target": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "level": "story-1",
+   "durationMs": 38763.57312500011,
+   "work": 156,
+   "saved": 70,
+   "corrections": 0,
+   "ghosts": 9,
+   "accepted": 9,
+   "calls": 37
+  },
+  {
+   "target": "bayleaf:openrouter:deepseek/deepseek-v4.1-flash@off",
+   "level": "speedrun-1",
+   "durationMs": 36998.91087500006,
+   "work": 75,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 3,
+   "accepted": 0,
+   "calls": 35
+  },
+  {
+   "target": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "level": "parkour-1",
+   "durationMs": 36290.56058400031,
+   "work": 76,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 4,
+   "accepted": 0,
+   "calls": 35
+  },
+  {
+   "target": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "level": "maze-1",
+   "durationMs": 44445.599000000395,
+   "work": 538,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 2,
+   "accepted": 0,
+   "calls": 78
+  },
+  {
+   "target": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "level": "collect-a-thon-1",
+   "durationMs": 43708.1653750008,
+   "work": 125,
+   "saved": 14,
+   "corrections": 7,
+   "ghosts": 6,
+   "accepted": 1,
+   "calls": 56
+  },
+  {
+   "target": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "level": "story-1",
+   "durationMs": 52190.93633300066,
+   "work": 156,
+   "saved": 16,
+   "corrections": 0,
+   "ghosts": 4,
+   "accepted": 2,
+   "calls": 68
+  },
+  {
+   "target": "bayleaf:openrouter:openai/gpt-oss-120b@1024",
+   "level": "speedrun-1",
+   "durationMs": 146338.1300839996,
+   "work": 75,
+   "saved": 0,
+   "corrections": 0,
+   "ghosts": 3,
+   "accepted": 0,
+   "calls": 35
+  }
+ ],
+ "perf": {
+  "stages": [
+   {
+    "stage": "request build",
+    "what": "window + brief + measures per request",
+    "n": 260,
+    "p50": 0.000249999575316906,
+    "p95": 0.0002500005066394806,
+    "max": 0.006333000026643276,
+    "mean": 0.00028284999828499097,
+    "perSecond": 3535442.8356489884
+   },
+   {
+    "stage": "prompt render",
+    "what": "system + user message + schema",
+    "n": 260,
+    "p50": 0.14216649997979403,
+    "p95": 0.2548604493960738,
+    "max": 1.0031249998137355,
+    "mean": 0.15761713847303047,
+    "perSecond": 6344.487723148887
+   },
+   {
+    "stage": "answer parse",
+    "what": "model JSON -> checked answer",
+    "n": 260,
+    "p50": 0.0063749998807907104,
+    "p95": 0.010385099751874786,
+    "max": 0.0599159998819232,
+    "mean": 0.006686215367741309,
+    "perSecond": 149561.4402169359
+   },
+   {
+    "stage": "algo filler",
+    "what": "rule-based proposal",
+    "n": 260,
+    "p50": 4.191999999806285,
+    "p95": 5.431881600525229,
+    "max": 7.294041000306606,
+    "mean": 2.963972757692234,
+    "perSecond": 337.385017255896
+   },
+   {
+    "stage": "markov filler",
+    "what": "Markov-chain proposal",
+    "n": 260,
+    "p50": 1.341353999916464,
+    "p95": 1.9143972995225333,
+    "max": 4.226166999898851,
+    "mean": 1.1957696999888867,
+    "perSecond": 836.2814344679363
+   },
+   {
+    "stage": "validator",
+    "what": "shape, measure, repeat, rules",
+    "n": 225,
+    "p50": 0.8590839998796582,
+    "p95": 0.9082000004127622,
+    "max": 1.0455000000074506,
+    "mean": 0.8645096088531945,
+    "perSecond": 1156.725141929352
+   },
+   {
+    "stage": "verify (agent)",
+    "what": "validator + physics playtest of the section",
+    "n": 90,
+    "p50": 2.2832089997828007,
+    "p95": 3.570532849570736,
+    "max": 18.379958000034094,
+    "mean": 2.678173100006663,
+    "perSecond": 373.38885974081063,
+    "note": "in-process agent (the app runs it in a Web Worker)"
+   },
+   {
+    "stage": "level beat",
+    "what": "agent: start to flag, whole reference level",
+    "n": 15,
+    "p50": 8,
+    "p95": 5579.3999999999905,
+    "max": 11703,
+    "mean": 1345.1333333333334,
+    "perSecond": 0.7434207265698567,
+    "note": "12/15 beaten"
+   }
+  ],
+  "levels": [
+   {
+    "name": "parkour-1",
+    "beatable": false,
+    "ms": 1893,
+    "nodes": 889295
+   },
+   {
+    "name": "maze-1",
+    "beatable": true,
+    "ms": 472,
+    "seconds": 16.2,
+    "nodes": 113774
+   },
+   {
+    "name": "collect-a-thon-1",
+    "beatable": true,
+    "ms": 4,
+    "seconds": 14.67,
+    "nodes": 1135
+   },
+   {
+    "name": "story-1",
+    "beatable": true,
+    "ms": 2,
+    "seconds": 14.67,
+    "nodes": 452
+   },
+   {
+    "name": "speedrun-1",
+    "beatable": true,
+    "ms": 8,
+    "seconds": 14.67,
+    "nodes": 2241
+   },
+   {
+    "name": "parkour-2",
+    "beatable": false,
+    "ms": 11703,
+    "nodes": 4000001
+   },
+   {
+    "name": "maze-2",
+    "beatable": true,
+    "ms": 2955,
+    "seconds": 18.67,
+    "nodes": 598187
+   },
+   {
+    "name": "collect-a-thon-2",
+    "beatable": true,
+    "ms": 5,
+    "seconds": 14.67,
+    "nodes": 2076
+   },
+   {
+    "name": "story-2",
+    "beatable": true,
+    "ms": 2,
+    "seconds": 14.67,
+    "nodes": 585
+   },
+   {
+    "name": "speedrun-2",
+    "beatable": true,
+    "ms": 6,
+    "seconds": 14.67,
+    "nodes": 2197
+   },
+   {
+    "name": "parkour-3",
+    "beatable": false,
+    "ms": 2127,
+    "nodes": 1008322
+   },
+   {
+    "name": "maze-3",
+    "beatable": true,
+    "ms": 979,
+    "seconds": 14.73,
+    "nodes": 190686
+   },
+   {
+    "name": "collect-a-thon-3",
+    "beatable": true,
+    "ms": 6,
+    "seconds": 14.67,
+    "nodes": 1033
+   },
+   {
+    "name": "story-3",
+    "beatable": true,
+    "ms": 3,
+    "seconds": 14.67,
+    "nodes": 452
+   },
+   {
+    "name": "speedrun-3",
+    "beatable": true,
+    "ms": 12,
+    "seconds": 14.67,
+    "nodes": 2433
+   }
+  ]
+ },
+ "findings": {
+  "good": [
+   {
+    "title": "Best configuration: gpt-oss-120b (bayleaf) · think 1024",
+    "detail": "Delivers a verified ghost within the 15.0 s budget for 79% (95% CI 66%–88%) of requests, with 84% of its suggestions playable on the first try and a median call of 3.1 s."
+   },
+   {
+    "title": "Answers are well formed",
+    "detail": "Every model configuration returns schema-valid JSON on at least 99% of calls."
+   },
+   {
+    "title": "Suggestions are usually playable",
+    "detail": "gemini-3.7-flash · think off 82%, gemini-3.7-flash · think 4096 80%, gemini-3.8-flash · think off 83%, gemini-3.8-flash · think 4096 87%, gemini-2.5-flash · think 4096 84%, glm-5.3-flash (bayleaf) · think 1024 83%, glm-5.3-flash (bayleaf) · think 4096 83%, deepseek-v4.1-flash (bayleaf) · think 1024 84%, deepseek-v4.1-flash (bayleaf) · think 4096 86%, gpt-oss-120b (bayleaf) · think off 82%, gpt-oss-120b (bayleaf) · think 1024 84%, gpt-oss-120b (bayleaf) · think 4096 81% of acting answers pass the validator, rules and physics playtest on the first try."
+   },
+   {
+    "title": "The send-back recovers answers",
+    "detail": "gemini-3.7-flash · think off: 82% → 88%; gemini-3.7-flash · think 1024: 78% → 84%; gemini-3.8-flash · think off: 83% → 90%; gemini-2.5-flash · think off: 73% → 80%; gemini-2.5-flash · think 1024: 72% → 80%; glm-5.3-flash (bayleaf) · think off: 76% → 82%; glm-5.3-flash (bayleaf) · think 4096: 83% → 89%."
+   },
+   {
+    "title": "Strongest situation: misc",
+    "detail": "70% delivered on average across model configurations."
+   },
+   {
+    "title": "End to end: deepseek-v4.1-flash (bayleaf) · think off saves the most work",
+    "detail": "Accepted ghosts placed 16% (95% CI 0%–34%) of the cells the simulated designer needed (net 14% after 2.4 corrections per session), with 7.6 ghosts a minute, 52% accepted, first ghost after 2.3 s."
+   }
+  ],
+  "bad": [
+   {
+    "title": "No model is clearly better than the rule-based filler",
+    "detail": "Delivered 79% (gpt-oss-120b (bayleaf) · think 1024) against 75% for algo (paired McNemar p = 1.000 after Holm correction). On these offline cases the difference is within noise; the models' advantage has to show elsewhere (variety, harder situations, end to end)."
+   },
+   {
+    "title": "Thinking on gemini-3.7-flash (vs off)",
+    "detail": "1024: +0 pt, 1.2× median latency (p = 1.000); 4096: -42 pt, 3.6× median latency (p < 0.001)."
+   },
+   {
+    "title": "Thinking on gemini-3.8-flash (vs off)",
+    "detail": "1024: -2 pt, 2.5× median latency (p = 1.000); 4096: -37 pt, 4.4× median latency (p < 0.001)."
+   },
+   {
+    "title": "Thinking on bayleaf:openrouter:deepseek/deepseek-v4.1-flash (vs off)",
+    "detail": "1024: -35 pt, 11.3× median latency (p < 0.001); 4096: -35 pt, 8.9× median latency (p < 0.001)."
+   },
+   {
+    "title": "gemini-3.7-flash · think off: too slow for the app",
+    "detail": "Only 69% of answers arrive inside the 15.0 s call budget (p90 30.8 s)."
+   },
+   {
+    "title": "gemini-3.7-flash · think 1024: too slow for the app",
+    "detail": "Only 67% of answers arrive inside the 15.0 s call budget (p90 26.2 s)."
+   },
+   {
+    "title": "gemini-3.7-flash · think 4096: 15% of calls fail",
+    "detail": "88% time out. Top failure: call: timed out."
+   },
+   {
+    "title": "gemini-3.8-flash · think off: 17% of calls fail",
+    "detail": "33% time out. Top failure: call: timed out."
+   },
+   {
+    "title": "gemini-3.8-flash · think 1024: too slow for the app",
+    "detail": "Only 60% of answers arrive inside the 15.0 s call budget (p90 44.1 s)."
+   },
+   {
+    "title": "gemini-3.8-flash · think 4096: 35% of calls fail",
+    "detail": "85% time out. Top failure: call: timed out."
+   },
+   {
+    "title": "gemini-2.5-flash · think 4096: too slow for the app",
+    "detail": "Only 71% of answers arrive inside the 15.0 s call budget (p90 20.0 s)."
+   },
+   {
+    "title": "deepseek-v4.1-flash (bayleaf) · think 1024: 25% of calls fail",
+    "detail": "54% time out. Top failure: call: timed out."
+   },
+   {
+    "title": "deepseek-v4.1-flash (bayleaf) · think 4096: 31% of calls fail",
+    "detail": "54% time out. Top failure: call: timed out."
+   },
+   {
+    "title": "gpt-oss-120b (bayleaf) · think off: thinking setting was not applied",
+    "detail": "Asked for {\"enabled\":false}; the provider rejected it, so the cell ran with {\"effort\":\"minimal\",\"exclude\":true}. Read this cell as that setting."
+   },
+   {
+    "title": "Most common reasons a model answer is not shown",
+    "detail": "“call: timed out” (7.6% of calls); “rules: blocked at (x,y): there is nothing to land on right of column # (going from (x,y” (4.0% of calls); “measure: gap at x=# is # wide and # down; the knight clears # with a #-tile run-up (# wit” (3.4% of calls)."
+   },
+   {
+    "title": "Stated confidence does not predict playability",
+    "detail": "Mean AUC 0.54 across configurations (0.5 = chance). The app's confidence thresholds are acting on noise."
+   },
+   {
+    "title": "Weakest situation: platforms",
+    "detail": "40% delivered on average across model configurations."
+   },
+   {
+    "title": "Playtest agent beats 12 of 15 reference levels",
+    "detail": "Median 8 ms per whole level; not beaten: parkour-1, parkour-2, parkour-3."
+   }
+  ],
+  "notes": [
+   {
+    "title": "Fastest: deepseek-v4.1-flash (bayleaf) · think off",
+    "detail": "Median call 1.1 s against 3.1 s for the best cell, delivering 75% against 79%."
+   },
+   {
+    "title": "Spread across configurations",
+    "detail": "Delivered rate runs from 10% (gemini-3.7-flash · think 4096) to 79% (gpt-oss-120b (bayleaf) · think 1024)."
+   },
+   {
+    "title": "4 configuration(s) are significantly worse than the rule-based filler",
+    "detail": "gemini:gemini-3.7-flash@4096 (-65 pt, p < 0.001); gemini:gemini-3.8-flash@4096 (-62 pt, p < 0.001); bayleaf:openrouter:deepseek/deepseek-v4.1-flash@1024 (-35 pt, p = 0.015); bayleaf:openrouter:deepseek/deepseek-v4.1-flash@4096 (-35 pt, p = 0.009)."
+   },
+   {
+    "title": "Thinking on gemini-2.5-flash (vs off)",
+    "detail": "1024: -2 pt, 3.9× median latency (p = 1.000); 4096: -12 pt, 8.1× median latency (p = 0.292). No difference in delivered rate is significant at this sample size."
+   },
+   {
+    "title": "Thinking on bayleaf:openrouter:z-ai/glm-5.3-flash (vs off)",
+    "detail": "1024: -2 pt, 0.9× median latency (p = 1.000); 4096: -2 pt, 0.9× median latency (p = 1.000). No difference in delivered rate is significant at this sample size."
+   },
+   {
+    "title": "Thinking on bayleaf:openrouter:openai/gpt-oss-120b (vs off)",
+    "detail": "1024: +2 pt, 0.9× median latency (p = 1.000); 4096: -2 pt, 1.0× median latency (p = 1.000). No difference in delivered rate is significant at this sample size."
+   },
+   {
+    "title": "glm-5.3-flash (bayleaf): the thinking budget changes nothing",
+    "detail": "It reasons about 443 tokens per call even at \"off\" and 504 at 1024, 619 at 4096; the provider does not honour the setting, so its thinking cells are repeats of one configuration."
+   },
+   {
+    "title": "gpt-oss-120b (bayleaf): the thinking budget changes nothing",
+    "detail": "It reasons about 355 tokens per call even at \"off\" and 291 at 1024, 304 at 4096; the provider does not honour the setting, so its thinking cells are repeats of one configuration."
+   },
+   {
+    "title": "deepseek-v4.1-flash (bayleaf) · think 1024: budget not enforced",
+    "detail": "Asked for at most 1024 thinking tokens; the provider reported 4073 per call on average."
+   },
+   {
+    "title": "Repetition",
+    "detail": "17 of 18 configurations repeat a pattern tag three times running in some fixture family (expected on the seed set, whose families are near-duplicates)."
+   },
+   {
+    "title": "gemini-3.7-flash · think off: most calls are thrown away",
+    "detail": "84% of calls were superseded (13% stale), 3.1 answered calls per shown ghost."
+   },
+   {
+    "title": "gemini-3.7-flash · think off: ghosts edited columns already drawn",
+    "detail": "In 1 session(s) the designer accepted a ghost that changed columns it had already finished, and the level ended differing from the reference there."
+   },
+   {
+    "title": "glm-5.3-flash (bayleaf) · think 1024: most calls are thrown away",
+    "detail": "70% of calls were superseded (23% stale), 3.2 answered calls per shown ghost."
+   },
+   {
+    "title": "glm-5.3-flash (bayleaf) · think 1024: ghosts edited columns already drawn",
+    "detail": "In 1 session(s) the designer accepted a ghost that changed columns it had already finished, and the level ended differing from the reference there."
+   },
+   {
+    "title": "gpt-oss-120b (bayleaf) · think 1024: most calls are thrown away",
+    "detail": "54% of calls were superseded (25% stale), 5.5 answered calls per shown ghost."
+   },
+   {
+    "title": "Slowest non-model stage: algo filler",
+    "detail": "p50 4.2 ms, p95 5.4 ms. Every local stage together is far below a model call."
+   }
+  ]
+ }
+}
