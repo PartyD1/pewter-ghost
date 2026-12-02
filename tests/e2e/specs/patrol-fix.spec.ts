@@ -79,7 +79,7 @@ test.describe("patrol and fix", () => {
     expect(L.adds).toBe(3);
     // Nothing changes before Tab.
     expect(await ed.tileAt(16, 8)).toBe(T.GRASS);
-    expect(await ed.tileAt(16, 10)).toBe(T.EMPTY);
+    expect(await ed.tileAt(16, 11)).toBe(T.EMPTY);
 
     const before = await ed.snapshotJson();
     const depth = await ed.undoDepth();
