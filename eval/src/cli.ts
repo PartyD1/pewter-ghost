@@ -33,6 +33,7 @@ import type { ProviderEnv } from "../../proxy/src/provider";
 import type { Upstream } from "../../proxy/src/upstream";
 import { DEFAULT_PLAN, envModelSpec, runBench, type BenchPlan } from "./bench/index";
 import { benchHtml, benchMarkdown } from "./bench/render";
+import { computeFindings, type BenchResult } from "./bench/findings";
 import type { Target } from "./bench/targets";
 import type { EvalCase, RunConfig, RunResult } from "./types";
 
@@ -83,6 +84,7 @@ bench:   --models algo,markov,gemini:gemini-3.7-flash,openrouter:z-ai/glm-5.3-fl
          --thinking off,1024,4096,default,low|medium|high (crossed with every model; default off)
          --repeats 1  --budget <app call budget ms>  --timeout <upstream deadline ms, default 60000>
          --baseline <target id>  --no-offline  --perf [--perf-rounds 5]
+         --from eval/reports/bench-<name>.json   re-render a saved run (findings + md/html), no model calls
          --e2e [--e2e-levels parkour-1,maze-1,...] [--e2e-models ...] [--e2e-cols 36] [--e2e-col-ms 450]
                [--e2e-burst 6] [--e2e-pause-ms 4000] [--e2e-react-ms 700] [--e2e-accept 0.6] [--e2e-tail-ms 4000]
 export:  --logs <dir> --recordings <dir> [--run <name>] --format gemini|openai|raw --system full|none --include-partial --out <file>
@@ -389,6 +391,21 @@ async function cmdTiming(c: Ctx): Promise<number> {
 
 async function cmdBench(c: Ctx): Promise<number> {
   const f = c.flags;
+  const from = str(f, "from");
+  if (from) {
+    // Re-render a saved run (new thresholds or renderer), no model calls.
+    const file = c.abs(from);
+    if (!existsSync(file)) throw new ArgError(`--from: ${from} not found`);
+    const saved = JSON.parse(readFileSync(file, "utf8")) as BenchResult;
+    const { findings: _old, ...rest } = saved;
+    const result: BenchResult = { ...rest, findings: computeFindings(rest) };
+    const base = c.p("eval/reports", `bench-${str(f, "name") ?? result.name}`);
+    write(`${base}.json`, JSON.stringify(result, null, 1));
+    write(`${base}.md`, benchMarkdown(result));
+    write(`${base}.html`, benchHtml(result));
+    c.deps.log(`re-rendered ${path.relative(c.deps.root, base)}.{md,html,json}`);
+    return 0;
+  }
   const envSpec = envModelSpec(c.deps.env as ProviderEnv);
   const models = list(f, "models").length ? list(f, "models") : ["algo", "markov", ...(envSpec ? [envSpec] : [])];
   const thinking = list(f, "thinking").length ? list(f, "thinking") : DEFAULT_PLAN.thinking;
